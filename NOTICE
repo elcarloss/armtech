@@ -14,6 +14,10 @@ static/games/
     original y una configuración de DOSBox-X generada por
     scripts/build_games.py.
 
+    Estos bundles NO se versionan en el repositorio: se generan en el
+    servidor con scripts/build_games.py (descarga los shareware y reempaqueta)
+    y quedan listados en .gitignore. El sitio los sirve desde static/games/.
+
 static/img/ y static/img/juegos/
     Ilustraciones y carátulas generadas por código propio
     (scripts/build_assets.py y scripts/build_games.py).
