@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}Contacto — {{ empresa.nombre }}{% endblock %}
+{% block description %}Escríbenos para cotizar equipo ARM, pfSense o proyectos de inteligencia artificial local.{% endblock %}
+
+{% block content %}
+<section class="cabecera-pagina">
+    <div class="container">
+        <p class="seccion__eyebrow">Contacto</p>
+        <h1 class="cabecera-pagina__titulo">Cuéntanos qué necesitas</h1>
+        <p class="cabecera-pagina__intro">
+            Respondemos en menos de 24 horas hábiles. Si es urgente, llámanos o
+            escríbenos por WhatsApp.
+        </p>
+    </div>
+</section>
+
+<section class="seccion seccion--compacta">
+    <div class="container">
+        <div class="contacto">
+            <div class="contacto__formulario reveal" data-reveal>
+                {% if enviado %}
+                <div class="aviso aviso--exito" role="status">
+                    <h2>¡Gracias! Ya recibimos tu mensaje.</h2>
+                    <p>Te responderemos a <strong>{{ form.email }}</strong> en menos de 24 horas hábiles.</p>
+                </div>
+                {% else %}
+                {% if error %}
+                <div class="aviso aviso--error" role="alert">
+                    <p>{{ error }}</p>
+                </div>
+                {% endif %}
+
+                <form method="post" action="{{ url_for('contacto') }}" class="formulario" novalidate>
+                    <div class="formulario__fila">
+                        <label class="campo">
+                            <span>Nombre <b aria-hidden="true">*</b></span>
+                            <input type="text" name="nombre" value="{{ form.nombre }}" required autocomplete="name" maxlength="120">
+                        </label>
+                        <label class="campo">
+                            <span>Correo electrónico <b aria-hidden="true">*</b></span>
+                            <input type="email" name="email" value="{{ form.email }}" required autocomplete="email" maxlength="160">
+                        </label>
+                    </div>
+
+                    <div class="formulario__fila">
+                        <label class="campo">
+                            <span>Teléfono</span>
+                            <input type="tel" name="telefono" value="{{ form.telefono }}" autocomplete="tel" maxlength="40">
+                        </label>
+                        <label class="campo">
+                            <span>Empresa</span>
+                            <input type="text" name="empresa" value="{{ form.empresa }}" autocomplete="organization" maxlength="120">
+                        </label>
+                    </div>
+
+                    <label class="campo">
+                        <span>Asunto</span>
+                        <select name="asunto">
+                            {% for opcion in ['Consulta general', 'Cotización de equipo', 'Implementación de IA', 'Chatbot a medida', 'pfSense y redes', 'Soporte o SLA', 'Otro'] %}
+                            <option value="{{ opcion }}" {% if form.asunto == opcion %}selected{% endif %}>{{ opcion }}</option>
+                            {% endfor %}
+                        </select>
+                    </label>
+
+                    <label class="campo">
+                        <span>Mensaje <b aria-hidden="true">*</b></span>
+                        <textarea name="mensaje" rows="6" required maxlength="4000" placeholder="Cuéntanos qué necesitas resolver, cuántos equipos, timelines, etc.">{{ form.mensaje }}</textarea>
+                    </label>
+
+                    <p class="formulario__legal">
+                        Al enviar aceptas que usemos tus datos para responder esta
+                        consulta. Consulta nuestra <a href="{{ url_for('privacidad') }}">política de privacidad</a>.
+                    </p>
+
+                    <button class="boton boton--primario boton--grande" type="submit">
+                        Enviar mensaje
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                </form>
+                {% endif %}
+            </div>
+
+            <aside class="contacto__datos reveal" data-reveal>
+                <div class="contacto__tarjeta">
+                    <h2>Datos directos</h2>
+                    <ul class="contacto__lista">
+                        <li>
+                            <span class="contacto__icono" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+                            </span>
+                            <div>
+                                <strong>Correo</strong>
+                                <a href="mailto:{{ empresa.email }}">{{ empresa.email }}</a>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="contacto__icono" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M6 4h3l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                            </span>
+                            <div>
+                                <strong>Teléfono</strong>
+                                <a href="tel:{{ empresa.telefono | replace(' ', '') }}">{{ empresa.telefono }}</a>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="contacto__icono" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+                            </span>
+                            <div>
+                                <strong>Ubicación</strong>
+                                <span>{{ empresa.ubicacion }}</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="contacto__icono" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5.4l3.4 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                            </span>
+                            <div>
+                                <strong>Horario</strong>
+                                <span>{{ empresa.horario }}</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="contacto__tarjeta contacto__tarjeta--acento">
+                    <h3>¿Buscas algo específico?</h3>
+                    <p>Si ya sabes lo que necesitas, el catálogo es el camino más rápido.
+                       Y si prefieres hablar, aquí estamos.</p>
+                    <a class="boton boton--acento boton--compacto" href="{{ url_for('catalogo') }}">Ir al catálogo</a>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+{% endblock %}

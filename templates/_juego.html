@@ -1,0 +1,16 @@
+{% macro tarjeta_juego(j) %}
+<article class="tarjeta-juego reveal" data-reveal>
+    <a href="{{ url_for('arcade_juego', slug=j.slug) }}" class="tarjeta-juego__link">
+        <div class="tarjeta-juego__caratula">
+            <img src="{{ url_for('static', filename=j.caratula) }}" alt="Caratula de {{ j.titulo }}" loading="lazy" width="480" height="360">
+            <span class="tarjeta-juego__anio">{{ j.anio }}</span>
+        </div>
+        <div class="tarjeta-juego__cuerpo">
+            <span class="tarjeta-juego__genero">{{ j.genero }}{% if j.destacado %} <b title="Destacado">★</b>{% endif %}</span>
+            <h3 class="tarjeta-juego__titulo">{{ j.titulo }}</h3>
+            {% if j.subtitulo %}<p class="tarjeta-juego__sub">{{ j.subtitulo }}</p>{% endif %}
+            <span class="enlace-flecha">Jugar →</span>
+        </div>
+    </a>
+</article>
+{% endmacro %}

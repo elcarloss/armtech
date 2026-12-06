@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Página no encontrada — {{ empresa.nombre }}{% endblock %}
+{% block description %}La página que buscas no existe o cambió de dirección.{% endblock %}
+
+{% block content %}
+<section class="seccion seccion--error">
+    <div class="container">
+        <p class="error-codigo">404</p>
+        <h1 class="seccion__titulo">Esta página no está en el catálogo</h1>
+        <p class="seccion__intro">
+            El enlace puede estar mal escrito o la página se movió.
+            Prueba con el catálogo o el arcade.
+        </p>
+        <div class="vacio__acciones">
+            <a class="boton boton--primario boton--grande" href="{{ url_for('home') }}">Ir al inicio</a>
+            <a class="boton boton--fantasma boton--grande" href="{{ url_for('catalogo') }}">Ver catálogo</a>
+            <a class="boton boton--fantasma boton--grande" href="{{ url_for('arcade_home') }}">Ir al arcade</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

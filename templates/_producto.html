@@ -1,0 +1,26 @@
+{% macro tarjeta_producto(p, mostrar_categoria=True) %}
+<article class="tarjeta-producto reveal" data-reveal>
+    <a class="tarjeta-producto__link" href="{{ url_for('producto_detalle', slug=p.slug) }}">
+        <div class="tarjeta-producto__media">
+            <img src="{{ url_for('static', filename='img/productos/' ~ p.imagen ~ '.svg') }}" alt="{{ p.nombre }}" loading="lazy" width="320" height="240">
+            {% if p.badge %}<span class="etiqueta etiqueta--{{ p.badge | lower | replace(' ', '-') }}">{{ p.badge }}</span>{% endif %}
+        </div>
+        <div class="tarjeta-producto__cuerpo">
+            {% if mostrar_categoria %}
+            <span class="tarjeta-producto__categoria">{{ p.categoria_nombre }}</span>
+            {% endif %}
+            <h3 class="tarjeta-producto__titulo">{{ p.nombre }}</h3>
+            <p class="tarjeta-producto__resumen">{{ p.resumen }}</p>
+            <ul class="tarjeta-producto__puntos">
+                {% for punto in p.destacados[:2] %}
+                <li>{{ punto }}</li>
+                {% endfor %}
+            </ul>
+            <div class="tarjeta-producto__pie">
+                <span class="precio">{{ p.precio_texto }}</span>
+                <span class="enlace-flecha" aria-hidden="true">Ver detalle →</span>
+            </div>
+        </div>
+    </a>
+</article>
+{% endmacro %}

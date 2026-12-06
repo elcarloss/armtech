@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" fill="none">
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#123a2e"/>
+      <stop offset="100%" stop-color="#05080f"/>
+    </linearGradient>
+    <linearGradient id="vineta" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity=".7"/>
+    </linearGradient>
+    <linearGradient id="banda" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#123a2e"/>
+      <stop offset="100%" stop-color="#2fe0cf"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="480" height="360" fill="url(#fondo)"/>
+
+  <!-- retícula de puntos: el fondo del juego -->
+  <g fill="#2fe0cf" opacity=".22">
+    <g id="puntitos">
+      <rect x="0" y="0" width="4" height="4"/>
+      <rect x="16" y="0" width="4" height="4"/>
+      <rect x="32" y="0" width="4" height="4"/>
+      <rect x="48" y="0" width="4" height="4"/>
+      <rect x="64" y="0" width="4" height="4"/>
+      <rect x="80" y="0" width="4" height="4"/>
+      <rect x="96" y="0" width="4" height="4"/>
+      <rect x="112" y="0" width="4" height="4"/>
+      <rect x="128" y="0" width="4" height="4"/>
+      <rect x="144" y="0" width="4" height="4"/>
+      <rect x="160" y="0" width="4" height="4"/>
+      <rect x="176" y="0" width="4" height="4"/>
+      <rect x="192" y="0" width="4" height="4"/>
+      <rect x="208" y="0" width="4" height="4"/>
+      <rect x="224" y="0" width="4" height="4"/>
+      <rect x="240" y="0" width="4" height="4"/>
+      <rect x="256" y="0" width="4" height="4"/>
+      <rect x="272" y="0" width="4" height="4"/>
+      <rect x="288" y="0" width="4" height="4"/>
+      <rect x="304" y="0" width="4" height="4"/>
+      <rect x="320" y="0" width="4" height="4"/>
+      <rect x="336" y="0" width="4" height="4"/>
+      <rect x="352" y="0" width="4" height="4"/>
+      <rect x="368" y="0" width="4" height="4"/>
+      <rect x="384" y="0" width="4" height="4"/>
+      <rect x="400" y="0" width="4" height="4"/>
+      <rect x="416" y="0" width="4" height="4"/>
+      <rect x="432" y="0" width="4" height="4"/>
+      <rect x="448" y="0" width="4" height="4"/>
+      <rect x="464" y="0" width="4" height="4"/>
+    </g>
+    <use href="#puntitos" y="16"/>
+    <use href="#puntitos" y="32"/>
+    <use href="#puntitos" y="48"/>
+    <use href="#puntitos" y="64"/>
+    <use href="#puntitos" y="80"/>
+    <use href="#puntitos" y="96"/>
+    <use href="#puntitos" y="112"/>
+    <use href="#puntitos" y="128"/>
+    <use href="#puntitos" y="144"/>
+    <use href="#puntitos" y="160"/>
+    <use href="#puntitos" y="176"/>
+    <use href="#puntitos" y="192"/>
+    <use href="#puntitos" y="208"/>
+    <use href="#puntitos" y="224"/>
+    <use href="#puntitos" y="240"/>
+    <use href="#puntitos" y="256"/>
+    <use href="#puntitos" y="272"/>
+    <use href="#puntitos" y="288"/>
+    <use href="#puntitos" y="304"/>
+    <use href="#puntitos" y="320"/>
+    <use href="#puntitos" y="336"/>
+  </g>
+
+  <!-- manzana que cae -->
+  <g transform="translate(232 96)">
+    <circle cx="24" cy="24" r="20" fill="#ff8a4c"/>
+    <path d="M24 6c2-6 6-9 12-10-2 6-6 9-12 10Z" fill="#2fe0cf"/>
+  </g>
+
+  <!-- cesta -->
+  <g transform="translate(160 268)">
+    <rect x="0" y="0" width="160" height="22" rx="11" fill="#37c7d4"/>
+    <rect x="12" y="-12" width="136" height="14" rx="7" fill="#2fe0cf" opacity=".8"/>
+  </g>
+
+  <!-- título -->
+  <g font-family="'Courier New', monospace" font-weight="bold" fill="#e8f6ff">
+    <text x="240" y="52" font-size="46" text-anchor="middle" letter-spacing="8">ATRAPA</text>
+    <text x="240" y="78" font-size="17" text-anchor="middle" fill="#2fe0cf" letter-spacing="4">HOME NES DE ARMTECH</text>
+  </g>
+
+  <rect x="18" y="292" width="444" height="46" fill="url(#banda)" opacity=".9" rx="8"/>
+  <text x="240" y="322" font-family="'Courier New', monospace" font-size="17" text-anchor="middle" fill="#05080f" letter-spacing="3">FLECHAS PARA MOVER · X = A · ENTER = START</text>
+
+  <rect width="480" height="360" fill="url(#vineta)"/>
+</svg>

@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% from "_producto.html" import tarjeta_producto %}
+
+{% block title %}Real Time Response — {{ empresa.nombre }}{% endblock %}
+{% block description %}Aislamiento remoto de equipos y revisión de la cadena de ejecución sobre CrowdStrike Falcon Real Time Response. Contención e informe de incidente.{% endblock %}
+{% block og_title %}Seguridad: CrowdStrike Real Time Response{% endblock %}
+{% block og_description %}Aislamiento remoto del host y revisión de la cadena de ejecución. Contención de incidentes en el endpoint.{% endblock %}
+
+{% block content %}
+<section class="cabecera-pagina cabecera-pagina--seguridad">
+    <div class="container">
+        <p class="seccion__eyebrow">Seguridad</p>
+        <h1 class="cabecera-pagina__titulo">{{ seg.titulo }}</h1>
+        <p class="cabecera-pagina__intro">{{ seg.resumen }}</p>
+        <div class="cabecera-pagina__notas">
+            <span class="insignia">{{ seg.plataforma }}</span>
+            <span class="insignia">{{ seg.area }}</span>
+            <span class="insignia">Aislamiento remoto</span>
+            <span class="insignia">Revisión de la cadena de ejecución</span>
+        </div>
+    </div>
+</section>
+
+<section class="seccion seccion--compacta">
+    <div class="container">
+        <header class="seccion__cabecera reveal" data-reveal>
+            <p class="seccion__eyebrow">Alcance</p>
+            <h2 class="seccion__titulo">Dos acciones, hechas bien</h2>
+            <p class="seccion__intro">
+                Cuando el incidente ya está corriendo, el tiempo de respuesta es
+                el activo más valioso que tienes. Nuestro trabajo se limita a dos
+                acciones sobre la consola de Falcon, y las dos las hacemos
+                nosotros: nada de promesas de plataforma que nadie audita.
+            </p>
+        </header>
+
+        <div class="rejilla-plataformas">
+            {% for c in seg.capacidades %}
+            <article class="plataforma plataforma--{{ c.color }} plataforma--ancha reveal" data-reveal>
+                <header class="plataforma__cabecera">
+                    <span class="plataforma__familia">{{ seg.area }}</span>
+                    <h3 class="plataforma__nombre">{{ c.titulo }}</h3>
+                </header>
+                <p class="plataforma__resumen">{{ c.detalle }}</p>
+                <ul class="lista-check lista-check--compacta">
+                    {% for punto in c.puntos %}
+                    <li>{{ punto }}</li>
+                    {% endfor %}
+                </ul>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="seccion seccion--alt seccion--compacta">
+    <div class="container">
+        <div class="comparativa">
+            <div class="comparativa__texto reveal" data-reveal>
+                <p class="seccion__eyebrow">Cómo trabajamos</p>
+                <h2 class="seccion__titulo">De la alerta al informe</h2>
+                <p class="seccion__intro">
+                    Un procedimiento corto y ensayado. Cada paso tiene un
+                    responsable y una evidencia, para que tu equipo pueda
+                    continuar sin nosotros y para que el informe se pueda usar
+                    como evidencia ante un auditor o un asegurador.
+                </p>
+                <ul class="lista-check">
+                    <li>
+                        <strong>Entramos por tu consola.</strong> Trabajamos con
+                        el acceso que tú nos das; no pedimos copias de
+                        credenciales ni accesos permanentes que no sean
+                        necesarios.
+                    </li>
+                    <li>
+                        <strong>Te hablamos durante el incidente.</strong>
+                        Confirmamos el alcance contigo antes de cerrar, y te
+                        avisamos cada vez que tomemos una decisión.
+                    </li>
+                    <li>
+                        <strong>El equipo queda como estaba.</strong>
+                        Al terminar decidimos contigo la reintegración y la
+                        limpieza, en ese orden.
+                    </li>
+                </ul>
+                <a class="boton boton--primario" href="{{ url_for('contacto') }}">Activar el servicio</a>
+            </div>
+
+            <ol class="pasos reveal" data-reveal>
+                {% for paso in seg.pasos %}
+                <li>
+                    <span class="pasos__num">{{ loop.index }}</span>
+                    <div>
+                        <h3>{{ paso.titulo }}</h3>
+                        <p>{{ paso.texto }}</p>
+                    </div>
+                </li>
+                {% endfor %}
+            </ol>
+        </div>
+    </div>
+</section>
+
+<section class="seccion seccion--compacta">
+    <div class="container">
+        <header class="seccion__cabecera reveal" data-reveal>
+            <p class="seccion__eyebrow">Servicios</p>
+            <h2 class="seccion__titulo">Dos modalidades, el mismo alcance</h2>
+            <p class="seccion__intro">
+                Puedes contratar la respuesta por evento o un retainer mensual
+                con prioridad de atención y ventana garantizada. En los dos
+                casos el trabajo es el mismo: aislar y analizar.
+            </p>
+        </header>
+
+        <div class="rejilla-productos">
+            {% for p in servicios %}
+            {{ tarjeta_producto(p) }}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="seccion seccion--alt seccion--compacta">
+    <div class="container">
+        <div class="nota-legal reveal" data-reveal>
+            <h2 class="nota-legal__titulo">Alcance y límites</h2>
+            <p>{{ seg.alcance }}</p>
+            <p class="nota-legal__firma">
+                CrowdStrike y Falcon son marcas de CrowdStrike, Inc. El servicio
+                se presta sobre la plataforma que ya tiene contratada; no
+                revendemos licencias ni gestionamos el soporte con el
+                fabricante.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="seccion seccion--cta">
+    <div class="container cta-bloque reveal" data-reveal>
+        <div>
+            <h2>¿Lo activamos?</h2>
+            <p>Contrátalo por evento o con retainer. Si tienes una alerta
+               abierta ahora mismo, contáctanos y lo vemos.</p>
+        </div>
+        <div class="cta-bloque__acciones">
+            <a class="boton boton--primario boton--grande" href="{{ url_for('contacto') }}">Contactar</a>
+            <a class="boton boton--fantasma boton--grande" href="mailto:{{ empresa.email }}">{{ empresa.email }}</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

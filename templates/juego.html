@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+{% from "_juego.html" import tarjeta_juego %}
+
+{% block title %}{{ juego.titulo }} — Arcade{% endblock %}
+{% block description %}{{ juego.titulo }} ({{ juego.anio }}) emulado en el navegador. {{ juego.descripcion[:150] }}{% endblock %}
+
+{% block content %}
+<nav class="migas" aria-label="Ruta de navegación">
+    <div class="container">
+        <a href="{{ url_for('home') }}">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ url_for('arcade_home') }}">Arcade</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ juego.titulo }}</span>
+    </div>
+</nav>
+
+<section class="seccion seccion--compacta seccion--arcade-fondo">
+    <div class="container">
+        <div class="consola{% if juego.motor == 'nes' %} consola--nes{% endif %}" data-consola
+             data-motor="{{ juego.motor }}"
+             data-bundle="{% if juego.motor != 'nes' %}{{ url_for('static', filename=juego.bundle_path) }}{% endif %}"
+             data-rom="{% if juego.motor == 'nes' %}{{ url_for('static', filename=juego.bundle_path) }}{% endif %}"
+             data-emulador="{% if juego.motor == 'nes' %}{{ url_for('static', filename='vendor/jsnes/jsnes.min.js') }}{% endif %}"
+             data-path-prefix="{{ url_for('static', filename='vendor/js-dos/emulators/') }}"
+             data-ejecutable="{{ juego.ejecutable }}"
+             data-titulo="{{ juego.titulo }}"
+             data-aspecto="{{ juego.aspecto }}">
+
+            <div class="consola__cabecera">
+                <div class="consola__titulo">
+                    <span class="consola__led" aria-hidden="true"></span>
+                    <h1>{{ juego.titulo }}{% if juego.subtitulo %} <span>· {{ juego.subtitulo }}</span>{% endif %}</h1>
+                </div>
+                <div class="consola__meta">
+                    <span>{{ juego.anio }}</span>
+                    <span>{{ juego.genero }}</span>
+                    <span>{{ juego.estudio }}</span>
+                </div>
+            </div>
+
+            <div class="consola__pantalla{% if juego.motor == 'nes' %} consola__pantalla--nes{% endif %}">
+
+                <div class="consola__crt" aria-hidden="true">
+                    <span class="crt-linea"></span>
+                </div>
+
+                <div class="consola__marco" data-marco>
+                    <!-- js-dos monta el lienzo aquí -->
+                </div>
+
+                <div class="consola__portada" data-portada>
+                    <img src="{{ url_for('static', filename=juego.caratula) }}" alt="" width="480" height="360">
+                    <div class="consola__portada-boton">
+                        <button class="boton boton--acento boton--grande" type="button" data-jugar>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg>
+                            Jugar
+                        </button>
+                        <p class="consola__portada-nota">
+                            El emulador se descarga la primera vez y queda en caché del navegador.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="consola__cargando" data-cargando hidden>
+                    <div class="consola__cargando-barra"><span data-progreso></span></div>
+                    <p data-estado>Cargando emulador…</p>
+                </div>
+
+                <div class="consola__error" data-error hidden>
+                    <h2>No se pudo iniciar el emulador</h2>
+                    <p data-error-mensaje></p>
+                    <button class="boton boton--fantasma boton--compacto" type="button" data-reintentar>Reintentar</button>
+                </div>
+            </div>
+
+            <div class="consola__controles">
+                <div class="consola__controles-grupo">
+                    <button class="control-btn" type="button" data-accion="pausa" aria-pressed="false" disabled>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                        <span>Pausa</span>
+                    </button>
+                    <button class="control-btn" type="button" data-accion="reiniciar" disabled>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <span>Reiniciar</span>
+                    </button>
+                    <button class="control-btn" type="button" data-accion="completo" disabled>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <span>Pantalla completa</span>
+                    </button>
+                    {% if juego.motor != 'nes' %}
+                    <button class="control-btn" type="button" data-accion="raton" aria-pressed="false" disabled>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="3" width="11" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 6.5v3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                        <span>Ratón</span>
+                    </button>
+                    {% endif %}
+                    <button class="control-btn" type="button" data-accion="sonido" aria-pressed="true" disabled>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9v6h4l5 4V5L9 9H5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M17 9.5a4 4 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                        <span>Sonido</span>
+                    </button>
+                </div>
+
+                <div class="consola__controles-grupo consola__controles-grupo--final">
+                    {% if juego.motor == 'nes' %}
+                    <span class="consola__hint">Flechas o WASD para moverte · X = A · Z = B · Enter = Start</span>
+                    {% else %}
+                    <span class="consola__hint">Teclado numérico o flechas · Ctrl para disparar</span>
+                    {% endif %}
+                    <a class="boton boton--fantasma boton--compacto" href="{{ url_for('arcade_home') }}">← Volver al arcade</a>
+                </div>
+            </div>
+        </div>
+
+        {% if juego.motor == 'nes' %}
+        <div class="consola__pad" aria-label="Controles de la consola">
+            <div class="consola__pad-grupo">
+                <button class="pad-btn pad-btn--cruce" type="button" data-nes-boton="UP" aria-label="Arriba">▲</button>
+                <button class="pad-btn pad-btn--cruce" type="button" data-nes-boton="LEFT" aria-label="Izquierda">◀</button>
+                <button class="pad-btn pad-btn--cruce" type="button" data-nes-boton="DOWN" aria-label="Abajo">▼</button>
+                <button class="pad-btn pad-btn--cruce" type="button" data-nes-boton="RIGHT" aria-label="Derecha">▶</button>
+            </div>
+            <div class="consola__pad-grupo consola__pad-grupo--botones">
+                <button class="pad-btn" type="button" data-nes-boton="SELECT" aria-label="Select">Select</button>
+                <button class="pad-btn" type="button" data-nes-boton="START" aria-label="Start">Start</button>
+                <button class="pad-btn pad-btn--b" type="button" data-nes-boton="B" aria-label="B">B</button>
+                <button class="pad-btn pad-btn--a" type="button" data-nes-boton="A" aria-label="A">A</button>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="consola-info">
+            <div class="consola-info__principal reveal" data-reveal>
+                <h2 class="seccion__titulo">Sobre {{ juego.titulo }}</h2>
+                <p class="consola-info__descripcion">{{ juego.descripcion }}</p>
+                {% if juego.notas %}
+                <p class="consola-info__nota">{{ juego.notas }}</p>
+                {% endif %}
+            </div>
+
+            <aside class="consola-info__lateral reveal" data-reveal>
+                <h3>Controles</h3>
+                <dl class="teclas">
+                    {% for accion, tecla in juego.controles.items() %}
+                    <div>
+                        <dt>{{ accion }}</dt>
+                        <dd><kbd>{{ tecla }}</kbd></dd>
+                    </div>
+                    {% endfor %}
+                </dl>
+                <p class="consola-info__volver">
+                    <a href="{{ url_for('arcade_home', genero=juego.genero) }}">Más juegos de {{ juego.genero }} →</a>
+                </p>
+                {% if juego.motor == 'nes' %}
+                <p class="consola-info__volver">
+                    <a href="{{ url_for('arcade_consola_nes') }}">Consola NES: cargar tu propia ROM →</a>
+                </p>
+                {% endif %}
+            </aside>
+        </div>
+    </div>
+</section>
+
+{% if otros %}
+<section class="seccion seccion--alt seccion--compacta">
+    <div class="container">
+        <header class="seccion__cabecera seccion__cabecera--fila reveal" data-reveal>
+            <div>
+                <p class="seccion__eyebrow">Sigue jugando</p>
+                <h2 class="seccion__titulo">Otros clásicos</h2>
+            </div>
+            <a class="boton boton--fantasma" href="{{ url_for('arcade_home') }}">Ver el arcade completo</a>
+        </header>
+        <div class="rejilla-juegos">
+            {% for j in otros %}
+            {{ tarjeta_juego(j) }}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/arcade.js') }}?v={{ asset_version() }}" defer></script>
+{% endblock %}

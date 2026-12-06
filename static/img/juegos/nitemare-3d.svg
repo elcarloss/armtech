@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" fill="none">
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7a1f3d"/>
+      <stop offset="100%" stop-color="#070b16"/>
+    </linearGradient>
+    <linearGradient id="vineta" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity=".65"/>
+    </linearGradient>
+    <linearGradient id="banda" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7a1f3d"/>
+      <stop offset="100%" stop-color="#ff8a4c"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="480" height="360" fill="url(#fondo)"/>
+  <g opacity=".16">
+    <path d="M0 288 L480 176" stroke="#ff8a4c" stroke-width="70" stroke-linecap="round"/>
+    <path d="M0 330 L480 218" stroke="#ff8a4c" stroke-width="24" stroke-linecap="round" opacity=".6"/>
+  </g>
+  <g transform="translate(288,62)">
+      <g fill="none" stroke="#ff8a4c" stroke-width="4" stroke-linejoin="round">
+        <path d="M96 74 h60 l14 14 v42 h-74 z"/>
+        <path d="M156 88 h22 v28 h-22"/>
+        <path d="M112 74 v-12 h28 v12"/>
+      </g>
+      <circle cx="122" cy="102" r="9" fill="#ff8a4c" opacity=".8"/></g>
+
+  <rect width="480" height="360" fill="url(#vineta)"/>
+
+  <g>
+    <rect x="24" y="300" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.06"/><rect x="144" y="300" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.11"/><rect x="168" y="300" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.16"/><rect x="216" y="300" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.06"/><rect x="240" y="300" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.11"/><rect x="264" y="300" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.16"/><rect x="288" y="300" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.21"/><rect x="336" y="300" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.11"/><rect x="360" y="300" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.16"/><rect x="432" y="300" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.11"/><rect x="48" y="309" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.16"/><rect x="168" y="309" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.21"/><rect x="192" y="309" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.06"/><rect x="264" y="309" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.21"/><rect x="120" y="318" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.16"/><rect x="240" y="318" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.21"/><rect x="264" y="318" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.06"/><rect x="312" y="318" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.16"/><rect x="336" y="318" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.21"/><rect x="360" y="318" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.06"/><rect x="384" y="318" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.11"/><rect x="432" y="318" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.21"/><rect x="24" y="327" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.21"/><rect x="96" y="327" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.16"/><rect x="144" y="327" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.06"/><rect x="264" y="327" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.11"/><rect x="288" y="327" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.16"/><rect x="360" y="327" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.11"/><rect x="216" y="336" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.06"/><rect x="336" y="336" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.11"/><rect x="360" y="336" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.16"/><rect x="408" y="336" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.06"/><rect x="432" y="336" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.11"/><rect x="24" y="345" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.11"/><rect x="48" y="345" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.16"/><rect x="96" y="345" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.06"/><rect x="120" y="345" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.11"/><rect x="192" y="345" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.06"/><rect x="240" y="345" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.16"/><rect x="360" y="345" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.21"/><rect x="384" y="345" width="16" height="5" rx="1.5" fill="#ff8a4c" opacity="0.06"/>
+  </g>
+
+  <rect x="0" y="0" width="480" height="4" fill="url(#banda)"/>
+
+  <g font-family="'JetBrains Mono','SF Mono',ui-monospace,monospace">
+    <text x="24" y="44" font-size="12" fill="#ff8a4c" letter-spacing="3">DISPARADORES</text>
+    <text x="24" y="222" font-size="30" font-weight="700" fill="#f2f6ff"
+          font-family="'Inter','Segoe UI',system-ui,sans-serif">Nitemare-3D</text>
+    
+    <text x="24" y="286" font-size="13" fill="#aab7d4">Gray Matter</text>
+    <text x="456" y="286" font-size="13" fill="#ff8a4c" text-anchor="end">1991</text>
+  </g>
+
+  <g opacity=".5">
+    <rect x="24" y="326" width="120" height="2" fill="#ff8a4c"/>
+  </g>
+</svg>

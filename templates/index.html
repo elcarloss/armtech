@@ -1,0 +1,334 @@
+{% extends "base.html" %}
+{% from "_producto.html" import tarjeta_producto %}
+{% from "_juego.html" import tarjeta_juego %}
+
+{% block title %}{{ empresa.nombre }} — {{ empresa.tagline }}{% endblock %}
+{% block description %}{{ empresa.descripcion }}{% endblock %}
+{% block og_title %}{{ empresa.nombre_largo }}{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="container hero__grid">
+        <div class="hero__texto">
+            <p class="hero__eyebrow reveal" data-reveal>
+                <span class="punto-pulsante" aria-hidden="true"></span>
+                Especialistas en ARM, pfSense e IA local
+            </p>
+            <h1 class="hero__titulo reveal" data-reveal>
+                Cómputo que rinde
+                <span class="degradado">donde otros se quedan cortos</span>
+            </h1>
+            <p class="hero__bajada reveal" data-reveal>
+                Equipamos tu negocio con hardware que consume la fracción de energía
+                de un servidor tradicional: boards ARM para automatización, firewalls
+                pfSense sobre x86 de bajos recursos y nodos de inteligencia artificial
+                que corren <strong>en tu propio hardware</strong>, sin depender de la nube.
+            </p>
+            <div class="hero__acciones reveal" data-reveal>
+                <a class="boton boton--primario boton--grande" href="{{ url_for('catalogo') }}">
+                    Explorar el catálogo
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                <a class="boton boton--fantasma boton--grande" href="{{ url_for('contacto') }}">Cotizar un proyecto</a>
+            </div>
+            <ul class="hero__metricas reveal" data-reveal>
+                {% for m in metricas %}
+                <li>
+                    <strong>{{ m.valor }}</strong>
+                    <span>{{ m.etiqueta }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="hero__arte reveal" data-reveal aria-hidden="true">
+            <img src="{{ url_for('static', filename='img/hero.svg') }}" alt="" width="560" height="560">
+        </div>
+    </div>
+
+    <div class="hero__marquesina" aria-hidden="true">
+        <div class="marquesina__pista">
+            <span>Raspberry Pi 5</span><i>·</i>
+            <span>Orange Pi 5 Plus</span><i>·</i>
+            <span>Rockchip RK3588</span><i>·</i>
+            <span>pfSense CE</span><i>·</i>
+            <span>Intel N100</span><i>·</i>
+            <span>Hailo-8L</span><i>·</i>
+            <span>Coral Edge TPU</span><i>·</i>
+            <span>llama.cpp</span><i>·</i>
+            <span>WireGuard</span><i>·</i>
+            <span>Suricata</span><i>·</i>
+            <span>Raspberry Pi 5</span><i>·</i>
+            <span>Orange Pi 5 Plus</span><i>·</i>
+            <span>Rockchip RK3588</span><i>·</i>
+            <span>pfSense CE</span><i>·</i>
+            <span>Intel N100</span><i>·</i>
+            <span>Hailo-8L</span><i>·</i>
+            <span>Coral Edge TPU</span><i>·</i>
+            <span>llama.cpp</span><i>·</i>
+            <span>WireGuard</span><i>·</i>
+            <span>Suricata</span><i>·</i>
+        </div>
+    </div>
+</section>
+
+<section class="seccion" id="lineas">
+    <div class="container">
+        <header class="seccion__cabecera reveal" data-reveal>
+            <p class="seccion__eyebrow">Líneas de negocio</p>
+            <h2 class="seccion__titulo">Todo lo que necesita tu infraestructura, en un solo lugar</h2>
+            <p class="seccion__intro">
+                Cuatro líneas que se complementan: la base de cómputo, la red que la
+                protege, la inteligencia que la impulsa y el soporte que la sostiene.
+            </p>
+        </header>
+
+        <div class="rejilla-lineas">
+            {% for cat in categorias %}
+            <a class="linea reveal" data-reveal href="{{ url_for('catalogo', categoria=cat.slug) }}">
+                <div class="linea__icono">
+                    <img src="{{ url_for('static', filename='img/' ~ cat.icono ~ '.svg') }}" alt="" loading="lazy" width="56" height="56">
+                </div>
+                <h3>{{ cat.nombre }}</h3>
+                <p>{{ cat.descripcion }}</p>
+                <span class="enlace-flecha">Ver productos →</span>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="seccion seccion--alt" id="destacados">
+    <div class="container">
+        <header class="seccion__cabecera seccion__cabecera--fila reveal" data-reveal>
+            <div>
+                <p class="seccion__eyebrow">Equipo destacado</p>
+                <h2 class="seccion__titulo">Lo más pedido este mes</h2>
+            </div>
+            <a class="boton boton--fantasma" href="{{ url_for('catalogo') }}">Ver los {{ catalog.productos() | length }} productos</a>
+        </header>
+
+        <div class="rejilla-productos">
+            {% for p in productos %}
+            {{ tarjeta_producto(p) }}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="seccion" id="por-que-arm">
+    <div class="container">
+        <div class="comparativa">
+            <div class="comparativa__texto reveal" data-reveal>
+                <p class="seccion__eyebrow">Por qué ARM</p>
+                <h2 class="seccion__titulo">El mismo servicio, una fracción del consumo</h2>
+                <p class="seccion__intro">
+                    Migrar a ARM no es una moda: es la forma más rápida de bajar la
+                    factura eléctrica de un servidor sin sacrificar capacidad.
+                    Un mini PC x86 de firewall consume entre 6 y 15 W; una Raspberry Pi 5
+                    con NVMe entrega servicio equivalente por menos de 12 W.
+                </p>
+                <ul class="lista-check">
+                    <li><strong>3 a 5 veces menos energía</strong> que un servidor de rack equivalente.</li>
+                    <li><strong>Sin movimiento mecánico:</strong> silencio total, sin mantenimiento de discos.</li>
+                    <li><strong>Arranque en segundos</strong> y recuperación automática ante corte de energía.</li>
+                    <li><strong>Escalable:</strong> empiezas con un nodo y duplicas racks sin rehacer la arquitectura.</li>
+                </ul>
+                <a class="boton boton--primario" href="{{ url_for('inteligencia_artificial') }}">Ver cómo montamos IA en ARM</a>
+            </div>
+
+            <div class="comparativa__tabla reveal" data-reveal>
+                <table class="tabla-rendimiento">
+                    <caption>Consumo y capacidad aproximada por nodo</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Plataforma</th>
+                            <th scope="col">Consumo</th>
+                            <th scope="col">Carga útil</th>
+                            <th scope="col">Ruido</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="es-destacado">
+                            <th scope="row">Orange Pi 5 <span>NPU 6 TOPS</span></th>
+                            <td>8 – 20 W</td>
+                            <td>IA en el borde, 16 GB</td>
+                            <td>0 dB</td>
+                        </tr>
+                        <tr class="es-destacado">
+                            <th scope="row">Raspberry Pi 5 <span>NVMe</span></th>
+                            <td>5 – 12 W</td>
+                            <td>Servidor doméstico, automatización</td>
+                            <td>0 dB</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Mini PC N100 <span>pfSense</span></th>
+                            <td>6 – 10 W</td>
+                            <td>Firewall, VPN, IDS</td>
+                            <td>0 dB</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Servidor x86 de rack <span>2U</span></th>
+                            <td>180 – 400 W</td>
+                            <td>Datacenter general</td>
+                            <td>45 dB</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="seccion seccion--alt" id="ia">
+    <div class="container">
+        <div class="ia-bloque">
+            <div class="ia-bloque__arte reveal" data-reveal>
+                <img src="{{ url_for('static', filename='img/chatbot.svg') }}" alt="" loading="lazy" width="520" height="460">
+            </div>
+            <div class="ia-bloque__texto reveal" data-reveal>
+                <p class="seccion__eyebrow">Inteligencia artificial</p>
+                <h2 class="seccion__titulo">Chatbots e IA que no salen de tu empresa</h2>
+                <p class="seccion__intro">
+                    Montamos modelos de lenguaje sobre hardware que tú controlas: RAG
+                    con tus documentos, inferencia con llama.cpp u Ollama, aceleradores
+                    NPU y GPU cuando el volumen lo pide. Tus datos no salen de la red.
+                </p>
+                <div class="pila-tecnologias">
+                    <span>llama.cpp</span><span>Ollama</span><span>RAG</span>
+                    <span>RKNN</span><span>Coral TPU</span><span>TensorRT</span>
+                    <span>Open WebUI</span><span>WhatsApp API</span>
+                </div>
+                <ul class="lista-check lista-check--compacta">
+                    <li>Implantación de RAG sobre tus documentos con evaluación de respuestas.</li>
+                    <li>Chatbots para WhatsApp, Telegram o widget web con escalamiento a humano.</li>
+                    <li>Cuantización y optimización para que el modelo corra en un board de 8 GB.</li>
+                </ul>
+                <div class="ia-bloque__acciones">
+                    <a class="boton boton--primario" href="{{ url_for('servicios') }}">Ver servicios de IA</a>
+                    <a class="boton boton--fantasma" href="{{ url_for('inteligencia_artificial') }}">Comparar hardware</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="seccion seccion--seguridad" id="seguridad">
+    <div class="container">
+        <div class="seguridad-bloque">
+            <div class="seguridad-bloque__texto reveal" data-reveal>
+                <p class="seccion__eyebrow">Seguridad</p>
+                <h2 class="seccion__titulo">Contención de incidentes en el endpoint</h2>
+                <p class="seccion__intro">
+                    Nuestro alcance en seguridad es concreto: sobre CrowdStrike
+                    Falcon Real Time Response aislamos el equipo afectado de
+                    forma remota y reconstruimos la cadena de ejecución completa
+                    para saber qué se ejecutó, desde dónde y con qué persistencia.
+                    Dos acciones, hechas bien, con informe entregable.
+                </p>
+                <div class="pila-plataformas">
+                    {% for c in seguridad().capacidades %}
+                    <span class="pildora-plataforma pildora-plataforma--{{ c.color }}">{{ c.titulo }}</span>
+                    {% endfor %}
+                    <span class="pildora-plataforma pildora-plataforma--acento-2">{{ seguridad().area }}</span>
+                </div>
+                <div class="ia-bloque__acciones">
+                    <a class="boton boton--primario" href="{{ url_for('seguridad') }}">Ver el servicio</a>
+                    <a class="boton boton--fantasma" href="{{ url_for('catalogo', categoria='seguridad') }}">Contratar por evento o retainer</a>
+                </div>
+            </div>
+            <div class="seguridad-bloque__arte reveal" data-reveal>
+                <img src="{{ url_for('static', filename='img/seguridad.svg') }}" alt="" loading="lazy" width="520" height="460">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="seccion" id="servicios">
+    <div class="container">
+        <header class="seccion__cabecera reveal" data-reveal>
+            <p class="seccion__eyebrow">Servicios</p>
+            <h2 class="seccion__titulo">No solo te vendemos equipo: lo ponemos a trabajar</h2>
+            <p class="seccion__intro">
+                Configuración, puesta en marcha, documentación y soporte. Entregamos
+                sistemas que alguien más puede operar.
+            </p>
+        </header>
+
+        <div class="rejilla-servicios">
+            <article class="servicio reveal" data-reveal>
+                <span class="servicio__numero">01</span>
+                <h3>Implementación de IA local</h3>
+                <p>Arquitectura de RAG, elección de modelo, cuantización, servicio de inferencia y evaluación con preguntas reales de tu operación.</p>
+            </article>
+            <article class="servicio reveal" data-reveal>
+                <span class="servicio__numero">02</span>
+                <h3>Chatbots a medida</h3>
+                <p>Conectamos el modelo con tu catálogo, tickets o pedidos. Panel de conversaciones, métricas de satisfacción y reglas de escalamiento.</p>
+            </article>
+            <article class="servicio reveal" data-reveal>
+                <span class="servicio__numero">03</span>
+                <h3>Redes y pfSense</h3>
+                <p>VLAN, NAT, WireGuard, DNS interno con cifrado, syslog remoto y respaldos automatizados de la configuración.</p>
+            </article>
+            <article class="servicio reveal" data-reveal>
+                <span class="servicio__numero">04</span>
+                <h3>Soporte con SLA</h3>
+                <p>Monitoreo proactivo, parches de seguridad, reemplazo en garantía y tiempos de respuesta garantizados por severidad.</p>
+            </article>
+        </div>
+
+        <div class="proceso reveal" data-reveal>
+            {% for paso in ['Diagnóstico', 'Propuesta', 'Despliegue', 'Acompañamiento'] %}
+            <div class="proceso__paso">
+                <span class="proceso__punto"></span>
+                <strong>{{ paso }}</strong>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="seccion seccion--arcade" id="arcade">
+    <div class="container">
+        <header class="seccion__cabecera seccion__cabecera--fila reveal" data-reveal>
+            <div>
+                <p class="seccion__eyebrow">Arcade</p>
+                <h2 class="seccion__titulo">Clásicos emulados en este mismo servidor</h2>
+                <p class="seccion__intro">
+                    Sin instalar nada: emulamos el DOS y la NES en el navegador y servimos
+                    los juegos desde nuestro propio hardware ARM. Un guiño a la época en que
+                    esta máquina era el centro de cálculo, con un homebrew propio para
+                    completar la sala.
+                </p>
+            </div>
+            <a class="boton boton--acento boton--grande" href="{{ url_for('arcade_home') }}">
+                Entrar al arcade
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg>
+            </a>
+        </header>
+
+        <div class="rejilla-juegos">
+            {% for j in juegos %}
+            {{ tarjeta_juego(j) }}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="seccion seccion--cta">
+    <div class="container cta-bloque reveal" data-reveal>
+        <div>
+            <h2>¿Armamos tu infraestructura?</h2>
+            <p>Cuéntanos qué necesitas resolver y armamos la propuesta con equipo,
+               configuración y soporte incluidos. Sin compromiso.</p>
+        </div>
+        <div class="cta-bloque__acciones">
+            <a class="boton boton--primario boton--grande" href="{{ url_for('contacto') }}">Solicitar cotización</a>
+            <a class="boton boton--fantasma boton--grande" href="mailto:{{ empresa.email }}">{{ empresa.email }}</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

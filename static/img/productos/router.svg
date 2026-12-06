@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" fill="none">
+
+  <defs>
+    <linearGradient id="aluminio" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c3ccdb"/>
+      <stop offset="48%" stop-color="#8c96a8"/>
+      <stop offset="100%" stop-color="#5d6879"/>
+    </linearGradient>
+    <linearGradient id="aluminio-osc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7b8598"/>
+      <stop offset="100%" stop-color="#4a5464"/>
+    </linearGradient>
+    <linearGradient id="pcb-verde" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3fa75f"/>
+      <stop offset="100%" stop-color="#1f6b39"/>
+    </linearGradient>
+    <linearGradient id="pcb-naranja" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ef8b45"/>
+      <stop offset="100%" stop-color="#b8551d"/>
+    </linearGradient>
+    <linearGradient id="pantalla" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a1226"/>
+      <stop offset="100%" stop-color="#050912"/>
+    </linearGradient>
+    <linearGradient id="acento-linea" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2fe0cf"/>
+      <stop offset="50%" stop-color="#7c6cff"/>
+      <stop offset="100%" stop-color="#ff8a4c"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#2fe0cf" stop-opacity=".38"/>
+      <stop offset="100%" stop-color="#2fe0cf" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+<g>
+  <circle cx="240" cy="165" r="165" fill="url(#halo)"/>
+  <!-- antenas -->
+  <g stroke="url(#aluminio)" stroke-width="9" stroke-linecap="round">
+    <path d="M150 116 L104 56"/>
+    <path d="M330 116 L376 56"/>
+  </g>
+  <g fill="#4a5464">
+    <rect x="96" y="46" width="16" height="16" rx="4"/>
+    <rect x="368" y="46" width="16" height="16" rx="4"/>
+  </g>
+
+  <!-- cuerpo -->
+  <rect x="116" y="104" width="248" height="130" rx="18" fill="url(#aluminio)"
+        stroke="#5d6879" stroke-width="2"/>
+  <rect x="116" y="104" width="248" height="40" rx="18" fill="#b9c3d3" opacity=".4"/>
+  <g fill="url(#aluminio-osc)" stroke="#414b5b" stroke-width="1.6">
+    <rect x="140" y="170" width="40" height="26" rx="4"/>
+    <rect x="190" y="170" width="40" height="26" rx="4"/>
+    <rect x="240" y="170" width="40" height="26" rx="4"/>
+    <rect x="290" y="170" width="40" height="26" rx="4"/>
+  </g>
+  <g fill="#2fe0cf">
+    <circle cx="160" cy="126" r="5"/><circle cx="182" cy="126" r="5" opacity=".7"/>
+    <circle cx="204" cy="126" r="5" opacity=".5"/><circle cx="226" cy="126" r="5" opacity=".35"/>
+  </g>
+  <g fill="#ff8a4c">
+    <circle cx="310" cy="126" r="5"/>
+  </g>
+  <text x="240" y="222" font-family="monospace" font-size="13" fill="#e8eefc"
+        text-anchor="middle" opacity=".75">pfSense</text>
+</g>
+</svg>

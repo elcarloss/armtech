@@ -1,0 +1,24 @@
+# Entorno
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Logs y datos locales
+*.log
+*.err.log
+instance/
+capturas/
+.capturas/
+data/.cache/
+
+# Bundles .jsdos: artefactos de compilación, se regeneran con
+# scripts/build_games.py (descarga los shareware y reempaqueta)
+static/games/
+
+# Sistema
+.DS_Store
+Thumbs.db

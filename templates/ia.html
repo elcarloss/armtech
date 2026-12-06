@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% from "_producto.html" import tarjeta_producto %}
+
+{% block title %}Inteligencia artificial local — {{ empresa.nombre }}{% endblock %}
+{% block description %}Nodos de IA local, aceleradores NPU y GPU, y servicios de implementación de IA y chatbots sobre hardware propio.{% endblock %}
+
+{% block content %}
+<section class="cabecera-pagina">
+    <div class="container">
+        <p class="seccion__eyebrow">Inteligencia artificial</p>
+        <h1 class="cabecera-pagina__titulo">IA que vive en tus equipos</h1>
+        <p class="cabecera-pagina__intro">
+            Modelos de lenguaje, visión por computadora y chatbots ejecutándose en
+            hardware que puedes tocar. Sin depender de una API externa, sin mandar
+            datos de tu empresa a un tercero, sin surprised en la factura.
+        </p>
+    </div>
+</section>
+
+<section class="seccion seccion--compacta">
+    <div class="container">
+        <div class="ia-bloque">
+            <div class="ia-bloque__arte reveal" data-reveal>
+                <img src="{{ url_for('static', filename='img/chatbot.svg') }}" alt="" loading="lazy" width="520" height="460">
+            </div>
+            <div class="ia-bloque__texto reveal" data-reveal>
+                <p class="seccion__eyebrow">Cómo funciona</p>
+                <h2 class="seccion__titulo">Del documento a la respuesta, sin salir de tu LAN</h2>
+                <ol class="pasos pasos--compacto">
+                    <li>
+                        <span class="pasos__num">1</span>
+                        <div><h3>Ingesta</h3><p>Tus PDFs, tickets, contratos y catálogo se fragmentan, se vectorizan y se guardan en una base local.</p></div>
+                    </li>
+                    <li>
+                        <span class="pasos__num">2</span>
+                        <div><h3>Inferencia</h3><p>Un modelo cuantizado responde con el contexto recuperado. Todo ocurre en tu hardware.</p></div>
+                    </li>
+                    <li>
+                        <span class="pasos__num">3</span>
+                        <div><h3>Evaluación</h3><p>Medimos la calidad con preguntas reales de tu operación y ajustamos el pipeline.</p></div>
+                    </li>
+                    <li>
+                        <span class="pasos__num">4</span>
+                        <div><h3>Publicación</h3><p>El chatbot se expone en WhatsApp, Telegram o web con métricas y escalamiento a humano.</p></div>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="seccion seccion--alt seccion--compacta">
+    <div class="container">
+        <header class="seccion__cabecera reveal" data-reveal>
+            <p class="seccion__eyebrow">Hardware</p>
+            <h2 class="seccion__titulo">Elige tu nodo de IA</h2>
+            <p class="seccion__intro">
+                Desde un nodo de 15 W para asistente interno hasta un equipo de escritorio
+                para modelos de 13B en cuantización Q4.
+            </p>
+        </header>
+
+        <div class="rejilla-productos">
+            {% for p in productos %}
+            {{ tarjeta_producto(p) }}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="seccion">
+    <div class="container">
+        <header class="seccion__cabecera reveal" data-reveal>
+            <p class="seccion__eyebrow">Referencias</p>
+            <h2 class="seccion__titulo">Modelos que ya corremos en ARM</h2>
+        </header>
+
+        <div class="tabla-modelos reveal" data-reveal>
+            <table class="tabla-rendimiento">
+                <thead>
+                    <tr>
+                        <th scope="col">Modelo</th>
+                        <th scope="col">Hardware</th>
+                        <th scope="col">Cuantización</th>
+                        <th scope="col">Tokens/s</th>
+                        <th scope="col">Uso típico</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Qwen 3 4B</th>
+                        <td>Orange Pi 5 · 16 GB</td>
+                        <td>Q4_K_M</td>
+                        <td>18 – 24</td>
+                        <td>Asistente interno y RAG documental</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Llama 3.1 8B</th>
+                        <td>Raspberry Pi 5 · 16 GB</td>
+                        <td>Q4_K_M</td>
+                        <td>7 – 10</td>
+                        <td>Chatbot de atención y resúmenes</td>
+                    </tr>
+                    <tr class="es-destacado">
+                        <th scope="row">Qwen 3 14B</th>
+                        <td>Mini PC 32 GB + Coral</td>
+                        <td>Q4_K_M</td>
+                        <td>12 – 18</td>
+                        <td>Agentes y análisis documental</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">YOLOv8n (visión)</th>
+                        <td>Orange Pi 5 + Hailo-8L</td>
+                        <td>INT8</td>
+                        <td>30 fps @1080p</td>
+                        <td>Detección de objetos en video</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Whisper (audio)</th>
+                        <td>Raspberry Pi 5 + Coral</td>
+                        <td>INT8</td>
+                        <td>≈ tiempo real</td>
+                        <td>Transcripción de llamadas y juntas</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="tabla-nota">
+                Cifras de referencia medidas en nodo cliente con el stack indicado; el
+                resultado real depende del contexto, el largo de la conversación y el
+                modelo exacto. Las medimos de nuevo en tu equipo durante el diagnóstico.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="seccion seccion--cta">
+    <div class="container cta-bloque reveal" data-reveal>
+        <div>
+            <h2>¿Lo montamos en tu empresa?</h2>
+            <p>Evaluación de hardware, diseño de la arquitectura y despliegue del
+               chatbot con tu base de conocimiento.</p>
+        </div>
+        <div class="cta-bloque__acciones">
+            <a class="boton boton--primario boton--grande" href="{{ url_for('servicios') }}">Ver servicios</a>
+            <a class="boton boton--fantasma boton--grande" href="{{ url_for('contacto') }}">Pedir evaluación</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

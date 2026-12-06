@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% from "_producto.html" import tarjeta_producto %}
+
+{% block title %}Catálogo — {{ empresa.nombre }}{% endblock %}
+{% block description %}Catálogo de boards ARM, routers pfSense sobre x86, nodos de IA y accesorios. {{ empresa.nombre }}.{% endblock %}
+
+{% block content %}
+<section class="cabecera-pagina">
+    <div class="container">
+        <p class="seccion__eyebrow">Catálogo</p>
+        <h1 class="cabecera-pagina__titulo">Equipo listo para trabajar</h1>
+        <p class="cabecera-pagina__intro">
+            {{ catalog.productos() | length }} productos entre boards ARM, firewalls pfSense,
+            aceleradores de IA y servicios de implementación. Todos probados antes de salir.
+        </p>
+    </div>
+</section>
+
+<section class="seccion seccion--compacta">
+    <div class="container">
+        <form class="filtros" method="get" action="{{ url_for('catalogo') }}" data-filtros>
+            <div class="filtros__buscador">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+                <input type="search" name="q" value="{{ consulta }}" placeholder="Buscar por nombre, marca o especificación…" aria-label="Buscar productos" autocomplete="off">
+                <input type="hidden" name="categoria" value="{{ categoria }}">
+                <input type="hidden" name="orden" value="{{ orden }}">
+            </div>
+
+            <div class="filtros__grupos">
+                <div class="filtros__grupo">
+                    <span class="filtros__etiqueta">Categoría</span>
+                    <div class="chips">
+                        <a class="chip {% if not categoria %}is-activo{% endif %}" href="{{ url_for('catalogo', q=consulta) }}">Todas</a>
+                        {% for cat in categorias %}
+                        <a class="chip {% if categoria == cat.slug %}is-activo{% endif %}" href="{{ url_for('catalogo', q=consulta, categoria=cat.slug) }}">{{ cat.nombre }}</a>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="filtros__grupo">
+                    <span class="filtros__etiqueta">Ordenar por</span>
+                    <div class="chips">
+                        {% for valor, etiqueta in ordenes.items() %}
+                        <a class="chip {% if orden == valor %}is-activo{% endif %}" href="{{ url_for('catalogo', q=consulta, categoria=categoria, orden=valor) }}">{{ etiqueta }}</a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <p class="resultados" data-conteo>{{ productos | length }} producto{{ '' if productos | length == 1 else 's' }} encontrado{{ '' if productos | length == 1 else 's' }}</p>
+
+        {% if productos %}
+        <div class="rejilla-productos rejilla-productos--densa">
+            {% for p in productos %}
+            {{ tarjeta_producto(p) }}
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="vacio">
+            <img src="{{ url_for('static', filename='img/vacio.svg') }}" alt="" width="180" height="140">
+            <h2>No encontramos nada con esos filtros</h2>
+            <p>Prueba con otro término o escríbenos: seguramente tenemos una alternativa.</p>
+            <div class="vacio__acciones">
+                <a class="boton boton--primario" href="{{ url_for('catalogo') }}">Ver todo el catálogo</a>
+                <a class="boton boton--fantasma" href="{{ url_for('contacto') }}">Preguntar por un equipo</a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,19 @@
+{
+  "nombre": "ARMTech",
+  "nombre_largo": "ARMTech Soluciones",
+  "tagline": "Cómputo especializado que rinde donde otros no llegan",
+  "descripcion": "Venta e implementación de equipo de cómputo especializado: boards ARM (Raspberry Pi, Orange Pi), routers y firewalls pfSense sobre x86 de bajos recursos, e infraestructura de inteligencia artificial local con chatbots a medida.",
+  "email": "contacto@armtech.mx",
+  "telefono": "+52 668 123 4567",
+  "whatsapp": "526681234567",
+  "ubicacion": "Los Mochis, Sinaloa, México",
+  "horario": "Lunes a viernes 9:00 – 18:00 (GMT-7)",
+  "moneda": "MXN",
+  "redes": [
+    { "nombre": "GitHub", "url": "https://github.com/", "icono": "github" },
+    { "nombre": "LinkedIn", "url": "https://www.linkedin.com/", "icono": "linkedin" },
+    { "nombre": "X", "url": "https://x.com/", "icono": "x" }
+  ],
+  "redes_sociales_titulo": "Síguenos",
+  "_nota": "Reemplaza email, telefono, whatsapp y ubicacion con los datos reales de la empresa antes de publicar."
+}

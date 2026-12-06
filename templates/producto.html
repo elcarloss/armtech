@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% from "_producto.html" import tarjeta_producto %}
+
+{% block title %}{{ producto.nombre }} — {{ empresa.nombre }}{% endblock %}
+{% block description %}{{ producto.resumen }}{% endblock %}
+{% block og_title %}{{ producto.nombre }}{% endblock %}
+{% block og_description %}{{ producto.resumen }}{% endblock %}
+
+{% block content %}
+<nav class="migas" aria-label="Ruta de navegación">
+    <div class="container">
+        <a href="{{ url_for('home') }}">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ url_for('catalogo') }}">Catálogo</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ url_for('catalogo', categoria=producto.categoria) }}">{{ producto.categoria_nombre }}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ producto.nombre }}</span>
+    </div>
+</nav>
+
+<section class="seccion seccion--compacta">
+    <div class="container">
+        <div class="detalle">
+            <div class="detalle__media reveal" data-reveal>
+                <div class="detalle__marco">
+                    <img src="{{ url_for('static', filename='img/productos/' ~ producto.imagen ~ '.svg') }}" alt="{{ producto.nombre }}" width="480" height="360">
+                    {% if producto.badge %}<span class="etiqueta etiqueta--grande">{{ producto.badge }}</span>{% endif %}
+                </div>
+                <p class="detalle__sku">SKU {{ producto.sku }}</p>
+            </div>
+
+            <div class="detalle__info reveal" data-reveal>
+                <p class="seccion__eyebrow">{{ producto.categoria_nombre }}{% if producto.marca %} · {{ producto.marca }}{% endif %}</p>
+                <h1 class="detalle__titulo">{{ producto.nombre }}</h1>
+                {% if producto.precio %}
+                <p class="detalle__precio">{{ producto.precio_texto }}</p>
+                <p class="detalle__precio-nota">Precio de lista, sin impuestos. Envío a todo México.</p>
+                {% else %}
+                <p class="detalle__precio">Cotización a medida</p>
+                <p class="detalle__precio-nota">El precio depende de la configuración y el volumen.</p>
+                {% endif %}
+
+                <p class="detalle__resumen">{{ producto.resumen }}</p>
+                <p class="detalle__descripcion">{{ producto.descripcion }}</p>
+
+                {% if producto.destacados %}
+                <ul class="lista-check">
+                    {% for punto in producto.destacados %}
+                    <li>{{ punto }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+
+                <div class="detalle__acciones">
+                    <a class="boton boton--primario boton--grande" href="{{ url_for('contacto') }}">Cotizar este equipo</a>
+                    <a class="boton boton--fantasma boton--grande" href="https://wa.me/{{ empresa.whatsapp }}?text={{ ('Hola, me interesa el producto ' ~ producto.nombre ~ ' (' ~ producto.sku ~ ')') | urlencode }}" target="_blank" rel="noopener">WhatsApp</a>
+                </div>
+
+                <p class="detalle__garantias">
+                    <span>✓ Envío nacional</span>
+                    <span>✓ 12 meses de garantía</span>
+                    <span>✓ Soporte técnico</span>
+                </p>
+            </div>
+        </div>
+
+        {% if producto.especificaciones %}
+        <div class="especificaciones reveal" data-reveal>
+            <h2 class="especificaciones__titulo">Especificaciones técnicas</h2>
+            <dl class="especificaciones__lista">
+                {% for clave, valor in producto.especificaciones.items() %}
+                <div class="especificaciones__item">
+                    <dt>{{ clave }}</dt>
+                    <dd>{{ valor }}</dd>
+                </div>
+                {% endfor %}
+            </dl>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% if relacionados %}
+<section class="seccion seccion--alt seccion--compacta">
+    <div class="container">
+        <header class="seccion__cabecera seccion__cabecera--fila reveal" data-reveal>
+            <div>
+                <p class="seccion__eyebrow">También te puede interesar</p>
+                <h2 class="seccion__titulo">Productos relacionados</h2>
+            </div>
+            <a class="boton boton--fantasma" href="{{ url_for('catalogo', categoria=producto.categoria) }}">Ver {{ producto.categoria_nombre }}</a>
+        </header>
+        <div class="rejilla-productos">
+            {% for p in relacionados %}
+            {{ tarjeta_producto(p) }}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

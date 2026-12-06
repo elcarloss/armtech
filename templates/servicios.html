@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Servicios — {{ empresa.nombre }}{% endblock %}
+{% block description %}Implementación de IA local, chatbots a medida, instalación de pfSense y soporte con SLA. {{ empresa.nombre }}.{% endblock %}
+
+{% block content %}
+<section class="cabecera-pagina">
+    <div class="container">
+        <p class="seccion__eyebrow">Servicios</p>
+        <h1 class="cabecera-pagina__titulo">Ingeniería que lo deja funcionando</h1>
+        <p class="cabecera-pagina__intro">
+            El hardware es la mitad del trabajo. La otra mitad es dejarlo afinado,
+            documentado y con alguien que responda cuando algo falle.
+        </p>
+    </div>
+</section>
+
+<section class="seccion seccion--compacta">
+    <div class="container">
+        <div class="rejilla-servicios rejilla-servicios--2">
+            {% for s in servicios %}
+            <article class="servicio servicio--destacado reveal" data-reveal>
+                <div class="servicio__icono">
+                    <img src="{{ url_for('static', filename='img/' ~ s.imagen ~ '.svg') }}" alt="" loading="lazy" width="52" height="52">
+                </div>
+                <h2>{{ s.nombre }}</h2>
+                <p class="servicio__resumen">{{ s.resumen }}</p>
+                <p class="servicio__descripcion">{{ s.descripcion }}</p>
+
+                <dl class="servicio__incluye">
+                    {% for clave, valor in s.especificaciones.items() %}
+                    <div>
+                        <dt>{{ clave }}</dt>
+                        <dd>{{ valor }}</dd>
+                    </div>
+                    {% endfor %}
+                </dl>
+
+                <div class="servicio__pie">
+                    <span class="precio">{{ s.precio_texto }}</span>
+                    <a class="boton boton--primario boton--compacto" href="{{ url_for('contacto') }}">Cotizar</a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="seccion seccion--alt">
+    <div class="container">
+        <div class="comparativa">
+            <div class="comparativa__texto reveal" data-reveal>
+                <p class="seccion__eyebrow">Cómo trabajamos</p>
+                <h2 class="seccion__titulo">Un proceso corto, sin sorpresas</h2>
+                <p class="seccion__intro">
+                    Cuatro fases, entregables claros y una transferencia de conocimiento
+                    real: al final tu equipo sabe operar lo que instalamos.
+                </p>
+            </div>
+            <ol class="pasos">
+                <li class="reveal" data-reveal>
+                    <span class="pasos__num">1</span>
+                    <div>
+                        <h3>Diagnóstico</h3>
+                        <p>Revisamos tu carga, tu energía disponible, tu red actual y tus procesos. Salimos con un alcance real, no con una lista de.Features.</p>
+                    </div>
+                </li>
+                <li class="reveal" data-reveal>
+                    <span class="pasos__num">2</span>
+                    <div>
+                        <h3>Propuesta</h3>
+                        <p>Hardware, software, tiempos y costos cerrados. Incluimos las alternativas para que decidas con datos.</p>
+                    </div>
+                </li>
+                <li class="reveal" data-reveal>
+                    <span class="pasos__num">3</span>
+                    <div>
+                        <h3>Despliegue</h3>
+                        <p>Instalamos, configuramos, migramos y probamos. Documentamos cada paso mientras lo hacemos.</p>
+                    </div>
+                </li>
+                <li class="reveal" data-reveal>
+                    <span class="pasos__num">4</span>
+                    <div>
+                        <h3>Acompañamiento</h3>
+                        <p>Capacitación, runbooks, respaldos configurados y soporte con SLA desde el primer día.</p>
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<section class="seccion seccion--cta">
+    <div class="container cta-bloque reveal" data-reveal>
+        <div>
+            <h2>¿Empezamos por el diagnóstico?</h2>
+            <p>Una sesión inicial sin costo para entender tu caso y decirte con honestidad
+               si lo necesitas o no.</p>
+        </div>
+        <div class="cta-bloque__acciones">
+            <a class="boton boton--primario boton--grande" href="{{ url_for('contacto') }}">Agendar una sesión</a>
+            <a class="boton boton--fantasma boton--grande" href="tel:{{ empresa.telefono | replace(' ', '') }}">{{ empresa.telefono }}</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

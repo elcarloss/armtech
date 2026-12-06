@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% from "_juego.html" import tarjeta_juego %}
+
+{% block title %}Arcade — {{ empresa.nombre }}{% endblock %}
+{% block description %}{{ arcade.juegos() | length }} juegos emulados en el navegador y servidos desde nuestro propio servidor: clásicos de MS-DOS y un homebrew original de NES. Sin instalación, sin plugins.{% endblock %}
+
+{% block content %}
+<section class="cabecera-pagina cabecera-pagina--arcade">
+    <div class="container">
+        <p class="seccion__eyebrow">Arcade</p>
+        <h1 class="cabecera-pagina__titulo">La sala de máquinas</h1>
+        <p class="cabecera-pagina__intro">
+            {{ arcade.juegos() | length }} juegos corriendo dentro de tu navegador: clásicos de la era
+            MS-DOS emulados con <strong>DOSBox-X compilado a WebAssembly</strong> y un
+            <strong>homebrew original de NES</strong> escrito en 6502 por nosotros. Todo se
+            emula y se sirve desde este mismo servidor Orange Pi. Presiona el botón de
+            juego y ya estás dentro.
+        </p>
+        <div class="cabecera-pagina__notas">
+            <span class="insignia">Emulación en el servidor</span>
+            <span class="insignia">Sin instalación</span>
+            <span class="insignia">Teclado, ratón y mando</span>
+            <span class="insignia">Pantalla completa</span>
+        </div>
+    </div>
+</section>
+
+<section class="seccion seccion--compacta seccion--arcade-fondo">
+    <div class="container">
+        <a class="consola-invitacion reveal" data-reveal href="{{ url_for('arcade_consola_nes') }}">
+            <span class="consola-invitacion__icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 11h4M15 11h3M9 15h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <span class="consola-invitacion__texto">
+                <strong>¿Tienes tus propias ROMs de NES?</strong>
+                Abre la consola NES y carga un archivo <code>.nes</code> de tu disco:
+                se emula en tu navegador y no se sube a ningún servidor.
+            </span>
+            <span class="consola-invitacion__flecha" aria-hidden="true">→</span>
+        </a>
+
+        <form class="filtros filtros--arcade" method="get" action="{{ url_for('arcade_home') }}">
+            <div class="filtros__buscador">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+                <input type="search" name="q" value="{{ consulta }}" placeholder="Buscar juego…" aria-label="Buscar juego">
+            </div>
+            <div class="chips">
+                <a class="chip {% if not genero %}is-activo{% endif %}" href="{{ url_for('arcade_home', q=consulta) }}">Todos</a>
+                {% for g in generos %}
+                <a class="chip {% if genero == g %}is-activo{% endif %}" href="{{ url_for('arcade_home', q=consulta, genero=g) }}">{{ g }}</a>
+                {% endfor %}
+            </div>
+        </form>
+
+        {% if juegos %}
+        <div class="rejilla-juegos rejilla-juegos--arcade">
+            {% for j in juegos %}
+            {{ tarjeta_juego(j) }}
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="vacio">
+            <img src="{{ url_for('static', filename='img/vacio.svg') }}" alt="" width="180" height="140">
+            <h2>Sin coincidencias</h2>
+            <p>Prueba con otro título o revisa todas las categorías.</p>
+            <a class="boton boton--primario" href="{{ url_for('arcade_home') }}">Ver todos los juegos</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<section class="seccion seccion--alt seccion--compacta">
+    <div class="container">
+        <div class="nota-legal reveal" data-reveal>
+            <h2 class="nota-legal__titulo">Sobre los juegos y las marcas</h2>
+            <p>
+                Los títulos de MS-DOS incluidos son <strong>versiones shareware y freeware</strong>
+                distribuidas libremente por sus autores en los años noventa (id Software,
+                Apogee/3D Realms, Broderbund, Softdisk, Lucasfilm Games y otras).
+                Esta sección es un homenaje y una demostración técnica del servidor:
+                el emulador corre en tu navegador, no descargamos ni distribuimos
+                software propietario. Los logotipos y nombres de los juegos pertenecen
+                a sus respectivos titulares.
+            </p>
+            <p>
+                El juego de NES es <strong>homebrew original de ARMTech</strong>: código en 6502
+                y gráficos generados por nosotros, sin material de terceros, así que se
+                distribuye libremente. No incluimos ninguna ROM comercial de Nintendo.
+            </p>
+            <p class="nota-legal__firma">
+                Emuladores: <strong>DOSBox-X</strong> compilado a WebAssembly por el proyecto
+                <strong>js-dos</strong> (GPL-2.0) y <strong>jsNES</strong> (Apache-2.0),
+                ambos servidos localmente desde este servidor.
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}

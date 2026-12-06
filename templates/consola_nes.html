@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+
+{% block title %}Consola NES — Arcade{% endblock %}
+{% block description %}Carga tu propia ROM de NES y juégala en el navegador. El archivo se lee en tu equipo y nunca se sube al servidor.{% endblock %}
+
+{% block content %}
+<nav class="migas" aria-label="Ruta de navegación">
+    <div class="container">
+        <a href="{{ url_for('home') }}">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ url_for('arcade_home') }}">Arcade</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Consola NES</span>
+    </div>
+</nav>
+
+<section class="seccion seccion--compacta seccion--arcade-fondo">
+    <div class="container">
+        <div class="consola consola--nes" data-consola
+             data-motor="nes"
+             data-emulador="{{ url_for('static', filename='vendor/jsnes/jsnes.min.js') }}"
+             data-titulo="Consola NES"
+             data-aspecto="256/240">
+
+            <div class="consola__cabecera">
+                <div class="consola__titulo">
+                    <span class="consola__led" aria-hidden="true"></span>
+                    <h1>Consola NES <span>· emulador jsNES</span></h1>
+                </div>
+                <div class="consola__meta">
+                    <span>Local</span>
+                    <span>Sin subir archivos</span>
+                    <span>Mando y teclado</span>
+                </div>
+            </div>
+
+            <div class="consola__pantalla consola__pantalla--nes" data-rom-zona>
+
+                <div class="consola__crt" aria-hidden="true">
+                    <span class="crt-linea"></span>
+                </div>
+
+                <div class="consola__marco" data-marco>
+                    <!-- jsNES monta el lienzo aquí -->
+                </div>
+
+                <div class="consola__portada" data-portada>
+                    <img src="{{ url_for('static', filename='img/juegos/atrapa.svg') }}" alt="" width="480" height="360">
+                    <div class="consola__portada-boton">
+                        <button class="boton boton--acento boton--grande" type="button" data-jugar>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg>
+                            Cargar ROM
+                        </button>
+                        <p class="consola__portada-nota">
+                            Elige un archivo <code>.nes</code> de tu propio disco (o arrástralo
+                            hasta la pantalla). Se lee en tu navegador y no se sube a ningún sitio.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="consola__cargando" data-cargando hidden>
+                    <div class="consola__cargando-barra"><span data-progreso></span></div>
+                    <p data-estado>Cargando emulador…</p>
+                </div>
+
+                <div class="consola__error" data-error hidden>
+                    <h2>No se pudo iniciar el emulador</h2>
+                    <p data-error-mensaje></p>
+                    <button class="boton boton--fantasma boton--compacto" type="button" data-reintentar>Reintentar</button>
+                </div>
+            </div>
+
+            <div class="consola__controles">
+                <div class="consola__controles-grupo">
+                    <button class="control-btn" type="button" data-accion="pausa" aria-pressed="false" disabled>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                        <span>Pausa</span>
+                    </button>
+                    <button class="control-btn" type="button" data-accion="reiniciar" disabled>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <span>Reiniciar</span>
+                    </button>
+                    <button class="control-btn" type="button" data-accion="completo" disabled>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <span>Pantalla completa</span>
+                    </button>
+                    <button class="control-btn" type="button" data-accion="sonido" aria-pressed="true" disabled>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9v6h4l5 4V5L9 9H5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M17 9.5a4 4 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                        <span>Sonido</span>
+                    </button>
+                </div>
+                <div class="consola__controles-grupo consola__controles-grupo--final">
+                    <span class="consola__hint">Flechas o WASD para moverte · X = A · Z = B · Enter = Start</span>
+                    <a class="boton boton--fantasma boton--compacto" href="{{ url_for('arcade_home') }}">← Volver al arcade</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="consola__pad" aria-label="Controles de la consola">
+            <div class="consola__pad-grupo">
+                <button class="pad-btn pad-btn--cruce" type="button" data-nes-boton="UP" aria-label="Arriba">▲</button>
+                <button class="pad-btn pad-btn--cruce" type="button" data-nes-boton="LEFT" aria-label="Izquierda">◀</button>
+                <button class="pad-btn pad-btn--cruce" type="button" data-nes-boton="DOWN" aria-label="Abajo">▼</button>
+                <button class="pad-btn pad-btn--cruce" type="button" data-nes-boton="RIGHT" aria-label="Derecha">▶</button>
+            </div>
+            <div class="consola__pad-grupo consola__pad-grupo--botones">
+                <button class="pad-btn" type="button" data-nes-boton="SELECT" aria-label="Select">Select</button>
+                <button class="pad-btn" type="button" data-nes-boton="START" aria-label="Start">Start</button>
+                <button class="pad-btn pad-btn--b" type="button" data-nes-boton="B" aria-label="B">B</button>
+                <button class="pad-btn pad-btn--a" type="button" data-nes-boton="A" aria-label="A">A</button>
+            </div>
+        </div>
+
+        <div class="consola-info">
+            <div class="consola-info__principal reveal" data-reveal>
+                <h2 class="seccion__titulo">Cómo cargar tu ROM</h2>
+                <p class="consola-info__descripcion">
+                    Pulsa <strong>Cargar ROM</strong> y elige un archivo <code>.nes</code> de tu
+                    disco, o simplemente arrástralo sobre la pantalla. El emulador
+                    <strong>jsNES</strong> corre dentro de tu navegador y la ROM se queda en tu
+                    equipo: <strong>nada se sube a este servidor</strong> y no guardamos nada.
+                    Si recargas la página, tendrás que volver a elegirla.
+                </p>
+                <p class="consola-info__nota">
+                    Necesitas una ROM que sea tuya: una copia de un juego que ya poseas, un
+                    homebrew de dominio público o una demo freely distribuible. No podemos
+                    distribuir aquí ROMs comerciales de Nintendo ni de ningún otro editor.
+                </p>
+            </div>
+
+            <aside class="consola-info__lateral reveal" data-reveal>
+                <h3>Controles</h3>
+                <dl class="teclas">
+                    <div>
+                        <dt>Cruceta</dt>
+                        <dd><kbd>Flechas</kbd> / <kbd>WASD</kbd></dd>
+                    </div>
+                    <div>
+                        <dt>Botón A</dt>
+                        <dd><kbd>X</kbd> / <kbd>K</kbd></dd>
+                    </div>
+                    <div>
+                        <dt>Botón B</dt>
+                        <dd><kbd>Z</kbd> / <kbd>J</kbd></dd>
+                    </div>
+                    <div>
+                        <dt>Start</dt>
+                        <dd><kbd>Enter</kbd></dd>
+                    </div>
+                    <div>
+                        <dt>Select</dt>
+                        <dd><kbd>Shift</kbd></dd>
+                    </div>
+                    <div>
+                        <dt>Mando</dt>
+                        <dd><kbd>Gamepad</kbd></dd>
+                    </div>
+                </dl>
+                <p class="consola-info__volver">
+                    <a href="{{ url_for('arcade_juego', slug='atrapa') }}">Jugar a ATRAPA, nuestro homebrew →</a>
+                </p>
+            </aside>
+        </div>
+    </div>
+</section>
+
+<section class="seccion seccion--alt seccion--compacta">
+    <div class="container">
+        <div class="nota-legal reveal" data-reveal>
+            <h2 class="nota-legal__titulo">Sobre las ROMs</h2>
+            <p>
+                Esta consola es una herramienta para jugar con tus propias ROMs en el
+                navegador. El archivo se procesa íntegramente en tu equipo con la
+                <strong>File API</strong> del navegador; el servidor no lo recibe, no lo
+                almacena y no tiene forma de recuperarlo. Cada carga borra la anterior.
+            </p>
+            <p class="nota-legal__firma">
+                Emulador: <strong>jsNES</strong> (Apache-2.0), servido localmente desde este
+                servidor. Si tienes dudas sobre qué puedes copiar, revisa la licencia del
+                juego y la normativa de tu región.
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/arcade.js') }}?v={{ asset_version() }}" defer></script>
+{% endblock %}

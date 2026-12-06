@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" fill="none">
+
+  <defs>
+    <linearGradient id="aluminio" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c3ccdb"/>
+      <stop offset="48%" stop-color="#8c96a8"/>
+      <stop offset="100%" stop-color="#5d6879"/>
+    </linearGradient>
+    <linearGradient id="aluminio-osc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7b8598"/>
+      <stop offset="100%" stop-color="#4a5464"/>
+    </linearGradient>
+    <linearGradient id="pcb-verde" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3fa75f"/>
+      <stop offset="100%" stop-color="#1f6b39"/>
+    </linearGradient>
+    <linearGradient id="pcb-naranja" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ef8b45"/>
+      <stop offset="100%" stop-color="#b8551d"/>
+    </linearGradient>
+    <linearGradient id="pantalla" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a1226"/>
+      <stop offset="100%" stop-color="#050912"/>
+    </linearGradient>
+    <linearGradient id="acento-linea" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2fe0cf"/>
+      <stop offset="50%" stop-color="#7c6cff"/>
+      <stop offset="100%" stop-color="#ff8a4c"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#2fe0cf" stop-opacity=".38"/>
+      <stop offset="100%" stop-color="#2fe0cf" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+<g>
+  <circle cx="240" cy="165" r="165" fill="url(#halo)"/>
+  <g transform="translate(0,4)">
+    <!-- pistas -->
+    <g stroke="#f08a45" stroke-width="2.4" opacity=".55" fill="none" stroke-linecap="round">
+      <path d="M84 122 h56 v34 h40"/>
+      <path d="M84 152 h44 v52 h58"/>
+      <path d="M104 238 h74 v-30"/>
+      <path d="M300 128 h48"/>
+      <path d="M300 158 h60 v34"/>
+      <path d="M276 236 h44 v-44"/>
+      <path d="M204 118 v-22"/>
+      <path d="M204 254 v18"/>
+    </g>
+
+    <!-- placa -->
+    <rect x="66" y="74" width="324" height="196" rx="16" fill="url(#pcb-naranja)"
+          stroke="#0b1220" stroke-width="2.5"/>
+    <rect x="78" y="86" width="300" height="172" rx="11" fill="none"
+          stroke="#0b1220" stroke-width="1" opacity=".45"/>
+
+    <!-- SoC y memoria -->
+    <rect x="186" y="126" width="78" height="78" rx="8" fill="#101a2c" stroke="#0b1220" stroke-width="1.6"/>
+    <rect x="200" y="140" width="50" height="50" rx="4" fill="#1c2a44"/>
+    <text x="225" y="168" font-family="monospace" font-size="15" fill="#0b1220" text-anchor="middle" opacity=".85"></text>
+    <rect x="120" y="132" width="48" height="26" rx="4" fill="#16223a" stroke="#0b1220" stroke-width="1.2"/>
+    <rect x="282" y="132" width="44" height="26" rx="4" fill="#16223a" stroke="#0b1220" stroke-width="1.2"/>
+    <rect x="120" y="180" width="48" height="26" rx="4" fill="#16223a" stroke="#0b1220" stroke-width="1.2"/>
+
+    <!-- encabezado GPIO -->
+    <g fill="#0b1220" stroke="#0b1220" stroke-width="1.1">
+      <rect x="92" y="236" width="184" height="20" rx="3"/>
+    </g>
+    <g fill="#0b1220" opacity=".8">
+      <circle cx="100" cy="246" r="2.6"/><circle cx="112" cy="246" r="2.6"/><circle cx="124" cy="246" r="2.6"/><circle cx="136" cy="246" r="2.6"/><circle cx="148" cy="246" r="2.6"/><circle cx="160" cy="246" r="2.6"/><circle cx="172" cy="246" r="2.6"/><circle cx="184" cy="246" r="2.6"/><circle cx="196" cy="246" r="2.6"/><circle cx="208" cy="246" r="2.6"/><circle cx="220" cy="246" r="2.6"/><circle cx="232" cy="246" r="2.6"/><circle cx="244" cy="246" r="2.6"/><circle cx="256" cy="246" r="2.6"/><circle cx="268" cy="246" r="2.6"/>
+    </g>
+
+    <!-- puertos -->
+    <rect x="62" y="96" width="24" height="44" rx="4" fill="#0e1728" stroke="#0b1220" stroke-width="1.4"/>
+    <rect x="62" y="150" width="24" height="44" rx="4" fill="#0e1728" stroke="#0b1220" stroke-width="1.4"/>
+    <rect x="62" y="204" width="24" height="44" rx="4" fill="#0e1728" stroke="#0b1220" stroke-width="1.4"/>
+    <rect x="356" y="98" width="34" height="30" rx="4" fill="#0e1728" stroke="#0b1220" stroke-width="1.4"/>
+    <rect x="356" y="140" width="34" height="30" rx="4" fill="#0e1728" stroke="#0b1220" stroke-width="1.4"/>
+    <rect x="330" y="200" width="60" height="48" rx="5" fill="#0e1728" stroke="#0b1220" stroke-width="1.4"/>
+
+    <!-- LED y condensadores -->
+    <circle cx="352" cy="238" r="6" fill="#2fe0cf" opacity=".95"/>
+    <circle cx="330" cy="238" r="5" fill="#ff8a4c" opacity=".8"/>
+    <g fill="#1b2740">
+      <rect x="100" y="96" width="12" height="22" rx="3"/>
+      <rect x="120" y="96" width="12" height="22" rx="3"/>
+      <rect x="290" y="212" width="12" height="22" rx="3"/>
+    </g>
+    
+    <text x="228" y="170" font-family="monospace" font-size="13" fill="#ffd0a8"
+          text-anchor="middle" opacity=".9">RK</text>
+    <rect x="176" y="86" width="104" height="20" rx="4" fill="#231a12" stroke="#3a2415" stroke-width="1"/>
+    <g fill="#231a12">
+      <rect x="186" y="200" width="78" height="24" rx="4"/>
+      <rect x="140" y="110" width="30" height="18" rx="3"/>
+    </g>
+    <text x="225" y="218" font-family="monospace" font-size="9" fill="#ffd0a8"
+          text-anchor="middle" opacity=".8">M.2 NVMe</text>
+
+    
+    <g stroke="#f08a45" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9">
+      <path d="M368 92 q46 -18 62 14"/>
+      <path d="M368 112 q50 4 66 -28"/>
+    </g>
+    <circle cx="432" cy="104" r="7" fill="#f08a45" opacity=".85"/>
+    <circle cx="436" cy="82" r="7" fill="#f08a45" opacity=".55"/>
+
+  </g>
+</g>
+</svg>

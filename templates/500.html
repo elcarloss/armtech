@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Error del servidor — {{ empresa.nombre }}{% endblock %}
+{% block description %}Ocurrió un error inesperado al procesar tu solicitud.{% endblock %}
+
+{% block content %}
+<section class="seccion seccion--error">
+    <div class="container">
+        <p class="error-codigo">500</p>
+        <h1 class="seccion__titulo">Algo salió mal de nuestro lado</h1>
+        <p class="seccion__intro">
+            Ya lo registramos en el log del servidor. Intenta de nuevo en unos
+            segundos o escríbenos si el problema continúa.
+        </p>
+        <div class="vacio__acciones">
+            <a class="boton boton--primario boton--grande" href="{{ url_for('home') }}">Ir al inicio</a>
+            <a class="boton boton--fantasma boton--grande" href="{{ url_for('contacto') }}">Reportar el problema</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,738 @@
+[
+  {
+    "id": "rpi5-8gb",
+    "slug": "rpi5-8gb",
+    "nombre": "Raspberry Pi 5 8 GB",
+    "marca": "Raspberry Pi",
+    "sku": "ARM-RPI5-08",
+    "categoria": "sbc",
+    "precio": 2450,
+    "imagen": "sbc-board",
+    "badge": "Más vendido",
+    "destacado": true,
+    "resumen": "Board ARM de 2.4 GHz con video 4K60, PCIe y USB 3.0. La opción por defecto para servidores domesticados, IA local y automatización.",
+    "descripcion": "La Raspberry Pi 5 marca el salto generacional de la familia: CPU Cortex-A76 de 2.4 GHz, aceleradores de video, PCIe 2.0 para NVMe, salida dual micro-HDMI a 4K60 y LAN gigabit con descarga de archivos. En ARMTech la entregamos probada, con microSD industrial o NVMe instalado y sistema listo para uso inmediato, lista para tus primeras cargas de IA local, Home Assistant o un nodo de monitoreo.",
+    "especificaciones": {
+      "CPU": "Broadcom BCM2712 · 4x Cortex-A76 @ 2.4 GHz",
+      "RAM": "8 GB LPDDR5",
+      "GPU": "VideoCore VII · 4K60 dual",
+      "Almacenamiento": "microSD / NVMe PCIe (M.2)",
+      "Red": "1x GbE con PoE+ opcional",
+      "Consumo": "5 – 12 W (sin peripherals)",
+      "Alimentación": "USB-C PD 27 W"
+    },
+    "destacados": [
+      "Video 4K60 por micro-HDMI",
+      "PCIe 2.0 para NVMe de 1 TB",
+      "Energía extra para USB 3.0 (5 V / 1.6 A)"
+    ]
+  },
+  {
+    "id": "rpi5-4gb",
+    "slug": "rpi5-4gb",
+    "nombre": "Raspberry Pi 5 4 GB",
+    "marca": "Raspberry Pi",
+    "sku": "ARM-RPI5-04",
+    "categoria": "sbc",
+    "precio": 1950,
+    "imagen": "sbc-board",
+    "resumen": "Misma potencia que la de 8 GB con la mitad de memoria. Ideal para kioscos, domótica y un Nodo de inferencia ligero.",
+    "descripcion": "Versión de 4 GB de la Raspberry Pi 5. Mantiene el mismo SoC BCM2712 y los 2.4 GHz por núcleo, por lo que rinde igual en tareas de compilación, contenedores y decode de video; solo cambia la capacidad de RAM. Para IA local es la opción equilibrada: modelos cuantizados de hasta 7B con llama.cpp cuando no necesitas contexto largo, o un hub de Home Assistant con muchas integraciones.",
+    "especificaciones": {
+      "CPU": "Broadcom BCM2712 · 4x Cortex-A76 @ 2.4 GHz",
+      "RAM": "4 GB LPDDR5",
+      "GPU": "VideoCore VII · 4K60 dual",
+      "Almacenamiento": "microSD / NVMe PCIe (M.2)",
+      "Red": "1x GbE con PoE+ opcional",
+      "Consumo": "5 – 12 W (sin peripherals)"
+    },
+    "destacados": [
+      "Mismo chip que la versión de 8 GB",
+      "Ideal para inferencia local cuantizada",
+      "PoE+ disponible en adaptador"
+    ]
+  },
+  {
+    "id": "rpi-zero2w",
+    "slug": "rpi-zero2w",
+    "nombre": "Raspberry Pi Zero 2 W",
+    "marca": "Raspberry Pi",
+    "sku": "ARM-RPI-Z2W",
+    "categoria": "sbc",
+    "precio": 890,
+    "imagen": "sbc-board",
+    "badge": "Bajo consumo",
+    "resumen": "Quad-core a 1 GHz en una placa del tamaño de una tarjeta de crédito. El Linux embebido por excelencia.",
+    "descripcion": "La Zero 2 W hereda el SoC del Raspberry Pi 3 con 512 MB de RAM, Wi-Fi 5 y Bluetooth. Ocupa el tamaño de una postal, consume menos de 1 W en reposo y arranca desde una microSD de 8 GB. Es la opción para cámaras, sensores, kioscos de pantalla y cualquier nodo que deba vivir en la pared durante años sin mantenimiento.",
+    "especificaciones": {
+      "CPU": "Broadcom BCM2835 · 4x Cortex-A53 @ 1 GHz",
+      "RAM": "512 MB LPDDR2",
+      "Wireless": "Wi-Fi 5 2.4 GHz + Bluetooth 4.2",
+      "Almacenamiento": "microSD (sin eMMC)",
+      "Consumo": "0.4 – 1 W",
+      "Alimentación": "5 V / 1.5 A (micro-USB)"
+    },
+    "destacados": [
+      "0.4 W en reposo",
+      "Formato de 65 x 30 mm",
+      "GPIO de 40 pines compatible con HATs"
+    ]
+  },
+  {
+    "id": "opi5plus-16",
+    "slug": "opi5plus-16",
+    "nombre": "Orange Pi 5 Plus 16 GB",
+    "marca": "Orange Pi",
+    "sku": "ARM-OPI5P-16",
+    "categoria": "sbc",
+    "precio": 2150,
+    "imagen": "orange-pi",
+    "badge": "NPU 6 TOPS",
+    "destacado": true,
+    "resumen": "RK3588 con NPU de 6 TOPS, 16 GB LPDDR4x y salida HDMI 2.1. El equilibrio más interesante para IA en el borde.",
+    "descripcion": "El Orange Pi 5 Plus monta el Rockchip RK3588 con NPU integrada de 6 TOPS, GPU Mali-G610 y decodificación AV1 8K. Con 16 GB de LPDDR4x y NVMe M.2 es capaz de correr modelos de lenguaje cuantizados de 7B en local, contenedores de visión por computadora y compilaciones pesadas, todo con un consumo que sigue por debajo de los 20 W.",
+    "especificaciones": {
+      "SoC": "Rockchip RK3588 · 8x Cortex-A76 + 4x A55",
+      "NPU": "6 TOPS",
+      "RAM": "16 GB LPDDR4x",
+      "GPU": "Mali-G610 MP4 · AV1 8K@30",
+      "Almacenamiento": "eMMC 32 GB + NVMe M.2 + microSD",
+      "Red": "1x GbE (WAV) + Wi-Fi 6 + BT 5.3",
+      "Consumo": "8 – 20 W"
+    },
+    "destacados": [
+      "NPU de 6 TOPS para visión y ASR",
+      "16 GB de RAM para modelos de 7B",
+      "Triple salida de video"
+    ]
+  },
+  {
+    "id": "opi-zero3",
+    "slug": "opi-zero3",
+    "nombre": "Orange Pi Zero 3",
+    "marca": "Orange Pi",
+    "sku": "ARM-OPIZ3-01",
+    "categoria": "sbc",
+    "precio": 760,
+    "imagen": "orange-pi",
+    "resumen": "RK3566 con 1 GB de RAM y Wi-Fi 5 en 38 x 27 mm. Encaja detrás de un monitor o dentro de una caja.",
+    "descripcion": "Pensada para montajes embebidos y señalética digital. El RK3566 se combina con VideoCore y salida MIPI CSI para cámara, HDMI 2.0 a 4K60 y Gigabit Ethernet. Su tamaño de 38 x 27 mm y consumo de 2 a 4 W lo hacen el candidato natural para kioscos, paneles de menú, o un nodo de sensado con cámara.",
+    "especificaciones": {
+      "SoC": "Rockchip RK3566 · 4x Cortex-A55 @ 1.8 GHz",
+      "RAM": "1 GB LPDDR4",
+      "Almacenamiento": "microSD / eMMC opcional",
+      "Video": "HDMI 2.0 4K60 + MIPI CSI",
+      "Red": "1x GbE + Wi-Fi 5 + BT 5.0",
+      "Consumo": "2 – 4 W"
+    },
+    "destacados": [
+      "Solo 38 x 27 mm",
+      "Interfaz MIPI CSI para cámaras",
+      "Arranque por eMMC opcional"
+    ]
+  },
+  {
+    "id": "opi4b",
+    "slug": "opi4b",
+    "nombre": "Orange Pi 4B RK3399",
+    "marca": "Orange Pi",
+    "sku": "ARM-OPI4B-04",
+    "categoria": "sbc",
+    "precio": 1480,
+    "imagen": "orange-pi",
+    "resumen": "Hexa-core A72 con salida MIPI y PCIe, la última generación widely probada de la serie 4.",
+    "descripcion": "El RK3399 sigue siendo la plataforma ARM más probada del ecosistema open source: Docker, Kubernetes, ROS 2 y Homebridge corren sin sorpresas. Dos salidas mini-HDMI, PCIe Gen2 para tarjetas de red, interfaces MIPI DSI y CSI y USB 3.0 tipo C con salida PD. Si buscas estabilidad antes que potencia bruta, es la compra.",
+    "especificaciones": {
+      "SoC": "Rockchip RK3399 · 2x Cortex-A72 + 4x A53",
+      "RAM": "4 GB LPDDR4",
+      "Almacenamiento": "microSD + M.2 SATA",
+      "Video": "2x mini-HDMI 4K60 + MIPI DSI",
+      "Red": "1x GbE + Wi-Fi 5 + BT 4.2",
+      "Consumo": "5 – 15 W"
+    },
+    "destacados": [
+      "PCIe Gen2 para expansion",
+      "Doble mini-HDMI",
+      "Ecosistema open source maduro"
+    ]
+  },
+  {
+    "id": "rock5b",
+    "slug": "rock5b",
+    "nombre": "Radxa Rock 5B (RK3588)",
+    "marca": "Radxa",
+    "sku": "ARM-RDX5B-08",
+    "categoria": "ia",
+    "precio": 3980,
+    "imagen": "ai-module",
+    "badge": "Top IA",
+    "destacado": true,
+    "resumen": "El RK3588 con M.2 NVMe, HDMI 2.1 y salida MIPI. La plataforma de referencia para modelos de lenguaje en el escritorio.",
+    "descripcion": "La Rock 5B es la implementación de referencia del RK3588: NVMe PCIe 3.0 x4, HDMI 2.1 8K, USB 3.2, dos MIPI CSI y un header PCIe para accelerators. En la práctica es la placa que eliges cuando el proyecto de IA necesita disco NVMe real, salida de video y capacidad de expansión, sin depender de un módulo propietario.",
+    "especificaciones": {
+      "SoC": "Rockchip RK3588 · 8x A76 + 4x A55",
+      "NPU": "6 TOPS",
+      "RAM": "8 GB LPDDR4x",
+      "Almacenamiento": "NVMe M.2 PCIe 3.0 x4 + microSD",
+      "Video": "HDMI 2.1 8K60 + 2x MIPI CSI + MIPI DSI",
+      "Red": "1x GbE + Wi-Fi 6 + BT 5.3",
+      "Consumo": "8 – 20 W"
+    },
+    "destacados": [
+      "NVMe PCIe 3.0 x4 nativo",
+      "Header PCIe para accelerators",
+      "HDMI 2.1 con salida 8K"
+    ]
+  },
+  {
+    "id": "bpi-m2pro",
+    "slug": "bpi-m2pro",
+    "nombre": "Banana Pi M2 Pro",
+    "marca": "Banana Pi",
+    "sku": "ARM-BPI-M2P",
+    "categoria": "sbc",
+    "precio": 2890,
+    "imagen": "sbc-board",
+    "resumen": "RK3399 con 4 GB, Wi-Fi 5 y PCIe M.2, en formato Pi 4 con 40 pines GPIO.",
+    "descripcion": "Alternativa al Raspberry Pi 4 con el mismo SoC RK3399 y 40 pines GPIO compatibles, pero con ranura PCIe M.2 para NVMe, Wi-Fi 5 integrado y 4 GB de RAM. Útil cuando necesitas de la Factoría Pi pero con almacenamiento NVMe y la disponibilidad de un solo proveedor.",
+    "especificaciones": {
+      "SoC": "Rockchip RK3399 · 2x A72 + 4x A53",
+      "RAM": "4 GB LPDDR4",
+      "Almacenamiento": "PCIe M.2 (NVMe/SATA) + microSD",
+      "Red": "1x GbE + Wi-Fi 5 + BT 4.2",
+      "Consumo": "5 – 15 W"
+    },
+    "destacados": [
+      "40 pines GPIO compatibles con Raspberry Pi",
+      "M.2 PCIe para NVMe",
+      "Wi-Fi 5 onboard"
+    ]
+  },
+  {
+    "id": "pfsense-n100",
+    "slug": "pfsense-n100",
+    "nombre": "Mini PC pfSense Intel N100 8 GB",
+    "marca": "ARMTech",
+    "sku": "NET-PFS-N100",
+    "categoria": "router",
+    "precio": 4250,
+    "imagen": "mini-pc",
+    "badge": "Router PRO",
+    "destacado": true,
+    "resumen": "Firewall x86 con Intel N100, 4x GbE, 8 GB de RAM y disipador pasivo. El router que vas a querer cambiar.",
+    "descripcion": "Un mini PC sin ventilador con Intel N100 (4 núcleos eficientes, 6 W TDP) que pfSense usa como appliance de red: 4 puertos GbE, 8 GB de RAM para Suricata, WireGuard y Squid, y un SSD de 256 GB. Lo entregamos con pfSense instalado, interfaces configuradas y la regla anti-lockout aplicada.",
+    "especificaciones": {
+      "CPU": "Intel N100 · 4 núcleos @ 3.4 GHz",
+      "RAM": "8 GB DDR4 (sodimm)",
+      "Almacenamiento": "SSD 256 GB SATA",
+      "Red": "4x GbE (1x configurable como WAN)",
+      "Sistema": "pfSense CE 2.7 preinstalado",
+      "Consumo": "6 – 10 W",
+      "Refrigeración": "Pasiva, 0 dB"
+    },
+    "destacados": [
+      "4 puertos GbE en un solo equipo",
+      "Refrigeración 100 % pasiva, 0 dB",
+      "pfSense CE preinstalado y configurado"
+    ]
+  },
+  {
+    "id": "pfsense-n150",
+    "slug": "pfsense-n150",
+    "nombre": "Mini PC pfSense Intel N150 16 GB",
+    "marca": "ARMTech",
+    "sku": "NET-PFS-N150",
+    "categoria": "router",
+    "precio": 5890,
+    "imagen": "mini-pc",
+    "resumen": "N150 con 16 GB, SSD NVMe de 512 GB y doble GbE adicional: para VPN intensivas y firewalls de siguiente generación.",
+    "descripcion": "Sube un escalón el N150 (6 núcleos, 15 W) con 16 GB de RAM y NVMe de 512 GB. Configurado como router perimetral con WireGuard, Squid y Suricata concurrentes, o como nodo de inspección profunda. El chasis es fanless de 115 x 106 mm con soporte de dos SSD.",
+    "especificaciones": {
+      "CPU": "Intel N150 · 6 núcleos @ 3.6 GHz",
+      "RAM": "16 GB DDR5",
+      "Almacenamiento": "SSD NVMe 512 GB M.2",
+      "Red": "4x GbE + Wi-Fi 6 opcional",
+      "Sistema": "pfSense CE 2.7 preinstalado",
+      "Consumo": "8 – 15 W",
+      "Refrigeración": "Pasiva con perfil bajo"
+    },
+    "destacados": [
+      "16 GB para IDS concurrentes",
+      "NVMe de 512 GB de logs",
+      "Wi-Fi 6 agregable"
+    ]
+  },
+  {
+    "id": "pfsense-j4125-6",
+    "slug": "pfsense-j4125-6",
+    "nombre": "Firewall x86 6x GbE + Wi-Fi 6",
+    "marca": "ARMTech",
+    "sku": "NET-PFS-J41-6G",
+    "categoria": "router",
+    "precio": 3690,
+    "imagen": "router",
+    "badge": "6 puertos",
+    "resumen": "Chasis fanless J4125 con 6 puertos GbE, Wi-Fi 6 y dos ranuras M.2. Pensado para pyMES yKEA Instalaciones.",
+    "descripcion": "Un firewall de 6 puertos pensado para pymes que necesitan segmentar VLANs, un AP Wi-Fi 6 integrado y dos SSD. El Intel J4125 (Gemini Lake Refresh) rinde 4 GHz con consumo de 6 a 10 W y sin ventilador, con entrada de 12 V para redundancia de alimentación.",
+    "especificaciones": {
+      "CPU": "Intel J4125 · 4 núcleos @ 2.5 GHz (4.0 turbo)",
+      "RAM": "8 GB DDR4 (hasta 16 GB)",
+      "Almacenamiento": "2x M.2 SATA + microSD",
+      "Red": "6x GbE + Wi-Fi 6 AX201",
+      "Consumo": "6 – 12 W",
+      "Alimentación": "12 V DC (opcional redundante)"
+    },
+    "destacados": [
+      "6 puertos GbE + Wi-Fi 6 en un chassis",
+      "2 ranuras M.2 para SSD",
+      "Chasis fanless metálico"
+    ]
+  },
+  {
+    "id": "appliance-1u",
+    "slug": "appliance-1u",
+    "nombre": "Appliance pfSense 1U 8x GbE",
+    "marca": "ARMTech",
+    "sku": "NET-PFS-1U-8G",
+    "categoria": "router",
+    "precio": null,
+    "imagen": "rack",
+    "badge": "A medida",
+    "resumen": "Rack 1U con ocho puertos GbE, fuente redundante y hardware a cotizar según carga y throughput.",
+    "descripcion": "Para racks que ya tienen una topología de red definida: appliance 1U con 8 puertos Intel i210, fuente redundante y ventiladores reemplazables en caliente. Configuramos el hardware según el número de usuarios, el caudal esperado, si necesitas IDS/IPS y el tipo de licenciamiento de pfSense Plus. El precio se cotiza por volumen.",
+    "especificaciones": {
+      "Formato": "Rack 1U",
+      "Red": "8x GbE Intel i210",
+      "Alimentación": "Doble PSU redundante reemplazable en caliente",
+      "Gestión": "IPMI 2.0 opcional",
+      "Licencia": "pfSense Plus o CE según caso de uso",
+      "Entrega": "6 – 8 semanas"
+    },
+    "destacados": [
+      "Fuente redundante en caliente",
+      "IPMI para gestión out-of-band",
+      "Hardware y licencia a medida"
+    ]
+  },
+  {
+    "id": "hailo-8l-opi5",
+    "slug": "hailo-8l-opi5",
+    "nombre": "Orange Pi 5 + Hailo-8L AI Accelerator",
+    "marca": "ARMTech",
+    "sku": "IA-OPI5-HAILO8L",
+    "categoria": "ia",
+    "precio": 4350,
+    "imagen": "ai-module",
+    "badge": "13 TOPS",
+    "destacado": true,
+    "resumen": "Kit de visión por computadora: Orange Pi 5 con Hailo-8L y cámara, 13 TOPS en un dispositivo de 20 W.",
+    "descripcion": "El Hailo-8L convierte un Orange Pi 5 en un nodo de visión con 13 TOPS de inferencia. El kit trae la board, el módulo M.2 Hailo, el cable de interconexión, la cámara de 8 MP y el soporte con refrigeración activa. Con el runtime de Hailo, una detección de objetos en vídeo 1080p corre a 30 fps con menos de 15 W.",
+    "especificaciones": {
+      "Base": "Orange Pi 5 8 GB",
+      "Accelerador": "Hailo-8L M.2 · 13 TOPS",
+      "Cámara": "Sony IMX219 8 MP (1080p30)",
+      "Runtime": "HailoRT 4.x con OpenCV",
+      "Rendimiento": "30 fps en 1080p (detección de objetos)",
+      "Consumo": "20 W con refrigeración activa"
+    },
+    "destacados": [
+      "13 TOPS de inferencia por video",
+      "Cámara y soporte incluidos",
+      "Ejemplos listos con HailoRT"
+    ]
+  },
+  {
+    "id": "coral-rpi5",
+    "slug": "coral-rpi5",
+    "nombre": "Raspberry Pi 5 16 GB + Coral USB",
+    "marca": "ARMTech",
+    "sku": "IA-RPI5-CORAL",
+    "categoria": "ia",
+    "precio": 4980,
+    "imagen": "ai-module",
+    "resumen": "Nodo de inferencia con TPU Coral USB: 4 TOPS con 2 W de consumo en el acelerador.",
+    "descripcion": "Google Coral Edge TPU entrega 4 TOPS por USB consumiendo alrededor de 2 W, lo que lo hace ideal para visión Always-on en la oficina o en el borde. El kit incluye la Pi 5 con 16 GB, el Coral USB, la fuente oficial y un enclosure con disipador pasivo. Se entrega con un contenedor de ejemplo TensorFlow Lite / Edge TPU.",
+    "especificaciones": {
+      "Base": "Raspberry Pi 5 16 GB",
+      "Accelerador": "Coral Edge TPU USB · 4 TOPS",
+      "Runtime": "Coral Edge TPU Runtime 16.x",
+      "Enclosure": "Aluminio con disipador pasivo",
+      "Consumo": "2 W (TPU) + 6 W (board)",
+      "Alimentación": "USB-C PD 27 W"
+    },
+    "destacados": [
+      "4 TOPS por 2 W",
+      "Compatible con TensorFlow Lite y PyTorch",
+      "Enclosure con disipador incluido"
+    ]
+  },
+  {
+    "id": "jetson-orin-nano",
+    "slug": "jetson-orin-nano",
+    "nombre": "NVIDIA Jetson Orin Nano 8 GB",
+    "marca": "NVIDIA",
+    "sku": "IA-JET-ON8",
+    "categoria": "ia",
+    "precio": 11900,
+    "imagen": "jetson",
+    "badge": "40 TOPS",
+    "resumen": "Módulo ARM con GPU Ampere y 40 TOPS de IA. El estándar de la industria para visión en el borde.",
+    "descripcion": "El Jetson Orin Nano 8 GB entrega 40 TOPS de aceleración INT8 en un módulo de 70 x 40 mm con 7 – 25 W configurables. Soporta JetPack 6, CUDA, TensorRT y el stack de ROS 2, así que es la vía rápida cuando el proyecto ya vive en el ecosistema NVIDIA o necesita video 4K con decodificación por hardware.",
+    "especificaciones": {
+      "GPU": "Ampere · 1024 CUDA cores",
+      "IA": "40 TOPS INT8",
+      "RAM": "8 GB LPDDR5 con ECC",
+      "Video": "2x CSI (4K60) + HDMI 2.0",
+      "Software": "JetPack 6 · CUDA · TensorRT",
+      "Consumo": "7 – 25 W (configurable)"
+    },
+    "destacados": [
+      "40 TOPS en formato módulo",
+      "TensorRT y CUDA nativos",
+      "Memoria con ECC"
+    ]
+  },
+  {
+    "id": "kit-servidor-ia",
+    "slug": "kit-servidor-ia",
+    "nombre": "Kit Servidor de IA Local 32 GB",
+    "marca": "ARMTech",
+    "sku": "IA-SRV-32G",
+    "categoria": "ia",
+    "precio": 16500,
+    "imagen": "rack",
+    "badge": "Llama ready",
+    "resumen": "Mini PC de escritorio con 32 GB, SSD NVMe de 1 TB, Coral y refrigeración seria: tu LLM local en la oficina.",
+    "descripcion": "Un servidor de inferencia pensado para quien no quiere mandar datos a la nube: CPU de escritorio con 8 núcleos, 32 GB de RAM (hasta 64), NVMe de 1 TB, acelerador Coral USB y fuente de 550 W. Con esto corres modelos de 7B a 13B en cuantización Q4 con contexto largo, o modelos de 30B en modo híbrido CPU/GPU. Se entrega con el sistema, drivers y un servicio de inferencia listo.",
+    "especificaciones": {
+      "CPU": "Intel Core i5-12400 · 6 núcleos / 12 hilos",
+      "RAM": "32 GB DDR4 (hasta 64 GB)",
+      "Almacenamiento": "SSD NVMe 1 TB + 1x M.2 libre",
+      "Accelerador": "Coral USB TPU (4 TOPS)",
+      "Sistema": "Ubuntu 24.04 LTS + drivers + servicio de inferencia",
+      "Consumo": "60 – 120 W"
+    },
+    "destacados": [
+      "Modelos de 7B – 13B en local",
+      "Sistema y servicio ya configurados",
+      "Expansión a 64 GB y doble NVMe"
+    ]
+  },
+  {
+    "id": "npu-rk3588",
+    "slug": "npu-rk3588",
+    "nombre": "Módulo NPU RK3588 para Orange Pi 5",
+    "marca": "ARMTech",
+    "sku": "IA-OPI5-NPU",
+    "categoria": "ia",
+    "precio": 2980,
+    "imagen": "ai-module",
+    "resumen": "Acelerador NPU desmontable con 6 TOPS para el Orange Pi 5 Plus, en formato M.2 con cooling propio.",
+    "descripcion": "El NPU de 6 TOPS del RK3588 vive en el SoC, pero el Orange Pi 5 lo expone en un header dedicado. Este módulo lo hace accesible con disipador y ventilador propios, más un kit de disipadores para el SoC. Ideal para ASR, TTS y modelos de visión cuantizados en un nodo compacto.",
+    "especificaciones": {
+      "NPU": "6 TOPS",
+      "Interfaz": "Header M.2 de 2 lanes en la board",
+      "Runtime": "RKNN Toolkit 2 / RKNPU2",
+      "Refrigeración": "Disipador + ventilador 40 mm",
+      "Uso típico": "ASR, TTS, detección de objetos, embeddings",
+      "Consumo": "3 – 6 W"
+    },
+    "destacados": [
+      "6 TOPS en formato módulo",
+      "Kit de disipadores para la SoC incluido",
+      "Toolchain RKNN para Python y C"
+    ]
+  },
+  {
+    "id": "fuente-rpi5",
+    "slug": "fuente-rpi5",
+    "nombre": "Fuente USB-C PD 27 W oficial",
+    "marca": "Raspberry Pi",
+    "sku": "ACC-RPI5-PSU27",
+    "categoria": "accesorios",
+    "precio": 490,
+    "imagen": "psu",
+    "resumen": "La fuente que la Pi 5 pide de verdad: 27 W con negotiacion PD y protección térmica.",
+    "descripcion": "Las fuentes genéricas de 5 V 3 A no aguantan la Pi 5 cuando usa sus periféricos USB 3.0. Esta fuente oficial de 27 W entrega 5.1 V / 5 A con estándar PD 3.0 y protección contra sobrecalentamiento, cable incluido de 1.5 m.",
+    "especificaciones": {
+      "Potencia": "27 W (5.1 V / 5 A)",
+      "Protocolo": "USB-C PD 3.0",
+      "Protección": "Temperatura, sobrecarga y cortocircuito",
+      "Cable": "1.5 m incluido",
+      "Compatibilidad": "Raspberry Pi 5"
+    },
+    "destacados": [
+      "27 W PD 3.0",
+      "Cable de 1.5 m incluido"
+    ]
+  },
+  {
+    "id": "cooler-rpi5",
+    "slug": "cooler-rpi5",
+    "nombre": "Disipador Active Cooler para Pi 5",
+    "marca": "Raspberry Pi",
+    "sku": "ACC-RPI5-COOL",
+    "categoria": "accesorios",
+    "precio": 350,
+    "imagen": "cooling",
+    "resumen": "Ventilador y disipador de aluminum para la Pi 5: la diferencia entre 60 °C sostenidos y throttling.",
+    "descripcion": "Sin refrigeración la Raspberry Pi 5 baja de frecuencia a los 80 °C. Este disipador de aluminio con ventilador de 30 mm mantiene la SoC por debajo de los 60 °C en carga sostenida, con un perfil de ruido de 22 dBA. Se acopla con los cuatro puntos de anclaje originales.",
+    "especificaciones": {
+      "Material": "Aluminio anodizado",
+      "Ventilador": "30 mm, 22 dBA",
+      "Reducción": "Hasta 25 °C bajo carga",
+      "Montaje": "4 puntos de anclaje oficiales",
+      "Alimentación": "Conector fan de 4 pines en la board"
+    },
+    "destacados": [
+      "−25 °C bajo carga",
+      "22 dBA"
+    ]
+  },
+  {
+    "id": "cooler-opi5",
+    "slug": "cooler-opi5",
+    "nombre": "Kit de refrigeración Orange Pi 5 Plus",
+    "marca": "ARMTech",
+    "sku": "ACC-OPI5-COOL",
+    "categoria": "accesorios",
+    "precio": 420,
+    "imagen": "cooling",
+    "resumen": "Disipador de 5 cm, heatpipe y ventilador para el SoC RK3588 sin Throttling.",
+    "descripcion": "El RK3588 se pone al límite en cuanto le pides NPU o codificación de vídeo. Este kit incluye disipador de cobre con heatpipe, ventilador de 40 mm con control PWM y pasta térmica de fase cambiante, más un ventilador adicional para el módulo NVMe.",
+    "especificaciones": {
+      "Disipador": "Cobre 5 cm con heatpipe",
+      "Ventilador": "40 mm PWM controlable",
+      "Pasta": "Fase cambiante 2 g",
+      "Ventilador extra": "40 mm para zona NVMe",
+      "Compatibilidad": "Orange Pi 5 y 5 Plus"
+    },
+    "destacados": [
+      "Heatpipe de cobre",
+      "Ventiladores PWM"
+    ]
+  },
+  {
+    "id": "case-opi5",
+    "slug": "case-opi5",
+    "nombre": "Gabinete de aluminio para Orange Pi 5",
+    "marca": "ARMTech",
+    "sku": "ACC-OPI5-CASE",
+    "categoria": "accesorios",
+    "precio": 680,
+    "imagen": "cooling",
+    "resumen": "Chasis de aluminio concooling pasivo, puertos accesibles y base con ventilation.",
+    "descripcion": "Gabinete plegable de aluminio con disipador pasivo integrado para el SoC, acceso frontal a los puertos USB y Ethernet, y una base perforada que deja respirar la placa. Acepta un ventilador de 40 mm en la parte trasera para cuando quieras silencio o potencia, tu eliges.",
+    "especificaciones": {
+      "Material": "Aluminio 5052 anodizado",
+      "Refrigeración": "Pasiva integrada + slot para ventilador 40 mm",
+      "Acceso": "Puertos frontales USB y Ethernet",
+      "Montaje": "Plegable, sin herramientas",
+      "Compatibilidad": "Orange Pi 5 / 5 Plus"
+    },
+    "destacados": [
+      "Sin herramientas",
+      "Refrigeración pasiva"
+    ]
+  },
+  {
+    "id": "microsd-128",
+    "slug": "microsd-128",
+    "nombre": "microSD 128 GB A2 Industrial",
+    "marca": "ARMTech",
+    "sku": "ACC-SD-128A2",
+    "categoria": "accesorios",
+    "precio": 430,
+    "imagen": "storage",
+    "resumen": "Clase A2 de alta resistencia con lectura aleatoria de 100 MB/s: el sistema de archivos no será tu cuello de botella.",
+    "descripcion": "Tarjetas microSD con especificación A2 (4000 IOPS aleatorios), durabilidad de alto rango y control de errores ECC. Es la diferencia real entre un arranque de 40 segundos y uno de 12, además de la diferencia entre que la base de datos sobreviva o no a escrituras intensivas. Formato con la imagen de tu elección a petición.",
+    "especificaciones": {
+      "Capacidad": "128 GB",
+      "Clase": "A2 · V30 · U1",
+      "Lectura secuencial": "100 MB/s",
+      "IOPS aleatorio": "4000 (A2)",
+      "Endurance": "Alta (serie industrial)",
+      "Extras": "Imagen preinstalada opcional"
+    },
+    "destacados": [
+      "A2 con 4000 IOPS",
+      "Imagen preinstalada opcional"
+    ]
+  },
+  {
+    "id": "switch-8g",
+    "slug": "switch-8g",
+    "nombre": "Switch administrable 8x GbE",
+    "marca": "ARMTech",
+    "sku": "NET-SW-8G",
+    "categoria": "accesorios",
+    "precio": 1890,
+    "imagen": "switch",
+    "resumen": "Ocho puertos gigabit con VLAN, QoS, agregación de enlaces y monitoreo por SNMP.",
+    "descripcion": "Switch de 8 puertos Gigabit con dos puertos SFP+, gestión por web y CLI, 802.1Q con etiquetas, spanning tree, QoS por puerto y exportación de NetFlow/SNMP para integrarlo con pfSense. Se configura y entrega con una VLAN de ejemplo para segmentar cámaras, POS y guests.",
+    "especificaciones": {
+      "Puertos": "8x GbE RJ45 + 2x SFP+",
+      "Capacidad": "20 Gbps full-duplex",
+      "Gestión": "Web, CLI, SNMP v3, 802.1Q",
+      "QoS": "8 colas por puerto",
+      "Alimentación": "Adaptador PoE incluido (4 puertos)",
+      "Montaje": "Rack 19\" o escritorio"
+    },
+    "destacados": [
+      "2x SFP+ para uplink",
+      "PoE en 4 puertos"
+    ]
+  },
+  {
+    "id": "srv-implementacion-ia",
+    "slug": "srv-implementacion-ia",
+    "nombre": "Implementación de IA local",
+    "marca": "ARMTech",
+    "sku": "SRV-IA-IMPL",
+    "categoria": "servicios",
+    "precio": 12000,
+    "imagen": "consulting",
+    "badge": "Servicio",
+    "destacado": true,
+    "resumen": "Diseñamos, ponemos en producción y documentamos tu IA: RAG, inferencia local y evaluación de calidad.",
+    "descripcion": "Un proyecto completo de implementación de inteligencia artificial sobre hardware que ya tienes o que te presupuestamos. Incluye auditoría de datos, diseño de la arquitectura de RAG, elección y cuantización del modelo, despliegue con servicio de inferencia, evaluación con un conjunto de preguntas reales y documentación para que tu equipo lo mantenga.",
+    "especificaciones": {
+      "Incluye": "Auditoría, arquitectura, despliegue, evaluación y documentación",
+      "Entregables": "Repositorio, runbooks y sesión de traspaso",
+      "Plazo típico": "3 – 6 semanas",
+      "Hardware": "ARM o x86 según tu caso",
+      "Modalidad": "Presencial en Sinaloa o remoto"
+    },
+    "destacados": [
+      "Evaluación con preguntas reales",
+      "Documentación para tu equipo"
+    ]
+  },
+  {
+    "id": "srv-chatbot",
+    "slug": "srv-chatbot",
+    "nombre": "Chatbot a medida (WhatsApp o web)",
+    "marca": "ARMTech",
+    "sku": "SRV-BOT-CUSTOM",
+    "categoria": "servicios",
+    "precio": 18500,
+    "imagen": "consulting",
+    "badge": "Servicio",
+    "resumen": "Chatbot conectado a tus datos y a tus procesos: WhatsApp, Telegram o widget web, con memoria y escalamiento a humano.",
+    "descripcion": "Construimos el chatbot que realmente resuelve: conectado a tu catálogo, tickets, pedidos o base de conocimiento interna. Usamos modelos de código abierto servidos en tu propio hardware cuando el volumen lo justifica, o APIs comerciales cuando la relación costo/latencia manda. Incluye panel de conversaciones, métricas de satisfacción y reglas de escalamiento a un humano.",
+    "especificaciones": {
+      "Canales": "WhatsApp, Telegram, web o intramural",
+      "Base de conocimiento": "RAG sobre tus documentos",
+      "Integraciones": "CRM, ERP, tickets, pedido a domicilio",
+      "Infraestructura": "Local (llama.cpp / Ollama) o API",
+      "Entregables": "Bot en producción, panel y manual de operación",
+      "Plazo típico": "4 – 8 semanas"
+    },
+    "destacados": [
+      "WhatsApp y web",
+      "Panel de conversaciones y métricas"
+    ]
+  },
+  {
+    "id": "srv-pfsense",
+    "slug": "srv-pfsense",
+    "nombre": "Instalación pfSense y VPN",
+    "marca": "ARMTech",
+    "sku": "SRV-NET-PFS",
+    "categoria": "servicios",
+    "precio": 4500,
+    "imagen": "consulting",
+    "badge": "Servicio",
+    "resumen": "Puesta en marcha de pfSense: LAN/WAN, VLAN, WireGuard, DNS con ajustes y reglas base.",
+    "descripcion": "Configuración completa de tu appliance o mini PC con pfSense: plan de direccionamiento, reglas de filtrado, NAT, WireGuard para acceso remoto, DNS interno con DNS over TLS, DHCP por VLAN, syslog y respaldos automáticos de la configuración. Se entrega una guía de operación y un esquema de la red.",
+    "especificaciones": {
+      "Incluye": "Hardware + pfSense CE o Plus",
+      "Configuración": "LAN/WAN, VLAN, NAT, WireGuard, DNS interno",
+      "Monitoreo": "Syslog remoto, NTP y alertas",
+      "Respaldos": "Configuración automatizada versionada",
+      "Entregables": "Esquema de red y guía de operación",
+      "Plazo típico": "3 – 5 días hábiles"
+    },
+    "destacados": [
+      "Respaldos automatizados",
+      "Esquema de red entregado"
+    ]
+  },
+  {
+    "id": "srv-soporte",
+    "slug": "srv-soporte",
+    "nombre": "Soporte y SLA empresarial",
+    "marca": "ARMTech",
+    "sku": "SRV-SOP-SLA",
+    "categoria": "servicios",
+    "precio": 1200,
+    "imagen": "consulting",
+    "badge": "Mensual",
+    "resumen": "Mantenimiento preventivo, reemplazo de hardware y tiempos de respuesta garantizados.",
+    "descripcion": "Plan mensual para empresas que no pueden dejar su infraestructura desatendida: monitoreo proactivo, parches de seguridad, revisión de registros, reemplazo en garantía y tiempos de respuesta por severidad. El plan básico cubre un sitio; los planes empresariales incluyen inventario, documentación viva y reporte trimestral.",
+    "especificaciones": {
+      "Severidad crítica": "Respuesta en 4 horas hábiles",
+      "Severidad alta": "Respuesta en 8 horas hábiles",
+      "Incluye": "Monitoreo, parches, revisión de logs y reemplazo",
+      "Cobertura": "Horario hábil o 24x7",
+      "Modalidad": "Mensual, mínimo 3 meses"
+    },
+    "destacados": [
+      "Tiempos de respuesta garantizados",
+      "Reemplazo en garantía"
+    ]
+  },
+  {
+    "id": "srv-crowdstrike-rtr",
+    "slug": "srv-crowdstrike-rtr",
+    "nombre": "CrowdStrike Real Time Response — por incidente",
+    "marca": "ARMTech",
+    "sku": "SRV-SEG-RTR",
+    "categoria": "seguridad",
+    "precio": 4500,
+    "imagen": "seguridad",
+    "badge": "RTR",
+    "destacado": true,
+    "resumen": "Aislamiento remoto del host afectado y revisión completa de la cadena de ejecución. Se activa por incidente, sin permanencia.",
+    "descripcion": "Atendemos la respuesta a incidentes sobre Falcon Real Time Response con dos acciones concretas: aislar el equipo de la red de forma remota, sin que nadie viaje al sitio y sin que el usuario pierda su sesión, y reconstruir la cadena de ejecución completa para saber qué se ejecutó, desde dónde y con qué persistencia. Entregamos el informe con el alcance real del incidente, los artefactos implicatedados y la lista de credenciales que hay que rotar. No incluye afinado de detecciones ni sesiones de hunting: el alcance es la contención y el análisis.",
+    "especificaciones": {
+      "Activación": "Por incidente, desde que nos avisas",
+      "Contención": "Aislamiento remoto del host afectado, sin instalación en el cliente",
+      "Análisis": "Cadena de ejecución: proceso, binario, línea de comandos, archivos, red y persistencia",
+      "Entregable": "Informe con el alcance real, los artefactos implicados y la remediación pendiente",
+      "Requisito": "Licencia CrowdStrike Falcon con módulo Respond",
+      "Atención": "Remota, en horario hábil"
+    },
+    "destacados": [
+      "Aislamiento remoto en segundos",
+      "Cadena de ejecución reconstruida completa",
+      "Informe con qué credenciales rotar"
+    ]
+  },
+  {
+    "id": "srv-crowdstrike-rtr-retainer",
+    "slug": "srv-crowdstrike-rtr-retainer",
+    "nombre": "CrowdStrike Real Time Response — retainer",
+    "marca": "ARMTech",
+    "sku": "SRV-SEG-RTR-RET",
+    "categoria": "seguridad",
+    "precio": 9000,
+    "imagen": "seguridad",
+    "badge": "Retainer",
+    "resumen": "El mismo servicio con permanencia mensual, prioridad de atención y ventana de respuesta garantizada.",
+    "descripcion": "Para organizaciones que no pueden cotizar un servicio por evento mientras el incidente ya está ocurriendo. El retainer mensual da prioridad de atención, ventana de respuesta garantizada y activaciones ilimitadas dentro del periodo contratado, con el mismo alcance: aislamiento remoto del host y revisión de la cadena de ejecución, más el informe de cada incidente. El equipo queda siempre identificado y listo para entrar a la consola en cuanto nos avises.",
+    "especificaciones": {
+      "Modalidad": "Retainer mensual con activaciones ilimitadas en el periodo",
+      "Prioridad": "Atención preferente sobre el servicio por incidente",
+      "Ventana de respuesta": "Garantizada por contrato",
+      "Alcance": "Aislamiento remoto y revisión de la cadena de ejecución, igual que el servicio por evento",
+      "Entregable": "Informe por incidente y resumen trimestral de la actividad",
+      "Requisito": "Licencia CrowdStrike Falcon con módulo Respond"
+    },
+    "destacados": [
+      "Activaciones ilimitadas en el periodo",
+      "Ventana de respuesta garantizada",
+      "Resumen trimestral de incidentes"
+    ]
+  }
+]

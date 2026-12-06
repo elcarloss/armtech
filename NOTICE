@@ -1,0 +1,22 @@
+Componentes de terceros incluidos en este repositorio
+======================================================
+
+static/vendor/js-dos/
+    js-dos 8.5.4 — https://js-dos.com — GPL-2.0
+    DOSBox-X — https://dosbox-x.com — GPL-2.0
+    Se distribuye sin modificaciones; únicamente se retiraron las
+    referencias a los archivos "source map" para evitar servirlos.
+
+static/games/
+    Bundles .jsdos con versiones shareware y freeware de juegos de MS-DOS
+    publicados por sus autores en los años noventa y obtenidos del archivo de
+    classics de classicdosgames.com. Cada bundle incluye el ejecutable
+    original y una configuración de DOSBox-X generada por
+    scripts/build_games.py.
+
+static/img/ y static/img/juegos/
+    Ilustraciones y carátulas generadas por código propio
+    (scripts/build_assets.py y scripts/build_games.py).
+
+Las marcas comerciales mencionadas en el contenido del sitio pertenecen a sus
+respectivos titulares.
